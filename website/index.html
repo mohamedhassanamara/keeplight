@@ -3,444 +3,298 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Keeplight — Ride the craving. Keep the progress.</title>
-  <meta name="description" content="Keeplight is a private, 100% offline quit-smoking companion. A 3-minute SOS session for cravings, smoke-free days a slip never takes away, health milestones and patterns. No account, no ads, no tracking.">
-  <meta name="theme-color" content="#07121B">
-  <meta name="color-scheme" content="dark">
+  <title>Keeplight: help for the next craving</title>
+  <meta name="description" content="Keeplight helps you quit smoking. When a craving comes, one tap starts three guided minutes. Private, offline, no account, and a slip never takes your progress away.">
+  <meta name="theme-color" content="#071421">
   <meta name="referrer" content="no-referrer">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Keeplight">
-  <meta property="og:title" content="Keeplight — Ride the craving. Keep the progress.">
-  <meta property="og:description" content="A calm, private quit-smoking companion. 3-minute SOS sessions, progress a slip never takes away, and zero data leaving your phone.">
-  <meta property="og:image" content="assets/icon-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Keeplight app icon: a lighthouse shining over the sea at night">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Keeplight — Ride the craving. Keep the progress.">
-  <meta name="twitter:description" content="A calm, private quit-smoking companion. 100% offline, no account, no ads.">
-  <meta name="twitter:image" content="assets/icon-512.png">
-
+  <meta property="og:title" content="Keeplight: help for the next craving">
+  <meta property="og:description" content="Keeplight helps you quit smoking. When a craving comes, one tap starts three guided minutes. Private, offline, no account, and a slip never takes your progress away.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lighthouse shining over a small coast at night">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/readex-pro.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.keeplightReady)document.documentElement.classList.remove('js');},2500);</script>
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="coast.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
+  <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="top">
-    <nav class="container nav-inner" aria-label="Main">
-      <a class="brand" href="./" aria-label="Keeplight home">
-        <img src="assets/icon-192.png" alt="" width="34" height="34">
-        <span>Keeplight</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span class="visually-hidden">Menu</span>
-      </button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#sos">How SOS works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#milestones">Milestones</a></li>
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/icon-192.png" alt="" width="32" height="32">Keeplight</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+      <ul id="links">
+        <li><a href="#sos">How it helps</a></li>
+        <li><a href="#app">The app</a></li>
+        <li><a href="#journey">Your body</a></li>
         <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="#download">Get the app</a></li>
+        <li><a href="#questions">Questions</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-badge reveal">
-            <img src="assets/icon-192.png" alt="" width="26" height="26">
-            Private by design &middot; works fully offline
-          </p>
-          <h1 id="hero-title" class="reveal" data-delay="1">Ride the craving.<br><span class="gradient-text">Keep the progress.</span></h1>
-          <p class="lead reveal" data-delay="2">
-            Keeplight is a calm, judgement-free companion for quitting smoking. When a craving hits,
-            one tap starts three guided minutes to breathe, refocus and ride the wave with company.
-          </p>
-          <div class="store-buttons reveal" data-delay="3">
-            <!-- STORE LINKS: replace href="#download" with the real App Store / Google Play URLs
-                 and remove aria-disabled + the "coming soon" label when the app is live. -->
-            <a class="store-btn" href="#download" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <span class="store-text"><small>Coming soon</small><strong>App Store</strong></span>
-            </a>
-            <a class="store-btn" href="#download" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg>
-              <span class="store-text"><small>Coming soon</small><strong>Google Play</strong></span>
-            </a>
+    <div class="voyage" id="voyage">
+      <div class="stage">
+        <canvas id="coast" role="img" aria-label="A small coast with a lighthouse. As you scroll, a storm comes and goes, and the coast slowly comes back to life."></canvas>
+        <div class="hud" aria-hidden="true">
+          <div class="hud-storm">
+            <svg viewBox="0 0 220 36"><path id="wave" d="M4 28C40 28 60 7 104 7S170 29 216 29"/><circle id="dot" r="6"/></svg>
+            <b id="clock">3:00</b>
           </div>
-          <ul class="hero-points reveal" data-delay="4">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No account</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No ads</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No analytics</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>iOS &amp; Android</li>
-          </ul>
+          <div class="hud-days"><b id="days">1</b> <span id="days-word">smoke-free day</span></div>
         </div>
-
-        <div class="hero-visual reveal" data-delay="2">
-          <img class="shot" src="assets/today.jpg" width="600" height="1304" alt="Keeplight's Today screen: a lighthouse on a quiet coast, 89 smoke-free days, one suggestion and a button that says I have a craving">
-        </div>
+        <button class="still" id="still" type="button" aria-pressed="false">Pause motion</button>
       </div>
-    </section>
 
-    <!-- ================= TRUST STRIP ================= -->
-    <div class="trust">
-      <ul class="container">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><path d="M5 12.6a10 10 0 0 1 5.2-2.7"/><path d="M12 20h.01"/></svg>100% offline</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Data stays on your phone</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Never shaming</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l4-4 4 3 7-8"/></svg>Built on public health info</li>
-      </ul>
+      <div class="chapters">
+        <section class="chapter hero">
+          <div class="hero-text">
+            <h1>Keep the light on</h1>
+            <p>Keeplight helps you quit smoking. When a craving comes, one tap starts three guided minutes, and it stays with you until the storm has passed.</p>
+            <a class="btn" href="#sos">Ride out a storm</a>
+            <!-- STORE LINKS: when the app is live, replace this line with links to the App Store and Google Play. -->
+            <p class="soon">Coming soon to iPhone and Android</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="sos">
+          <div class="panel">
+            <h2>A craving comes in like a storm</h2>
+            <p>It rises, it peaks, and it goes. You don’t have to fight it. You only have to keep the light on until it has passed.</p>
+            <p>Tap the light in the app, a widget, the Action button or the Android quick tile. No questions first. Help is the first thing you see.</p>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>First, you breathe</h2>
+            <div class="breath"><i id="ring"></i><b id="breath" aria-hidden="true">Breathe in</b></div>
+            <p>Watch the lamp. It grows as you breathe in and rests as you breathe out. On your phone, light, vibration and a calm voice move together, so you can close your eyes.</p>
+            <p class="small">Dizzy? Stop and breathe normally.</p>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>Not working? Change it</h2>
+            <p>Seven tools, one tap apart. Your three minutes keep running while you switch.</p>
+            <ul class="tools">
+              <li><span class="ic" aria-hidden="true">&#xe5d2;</span><span><b>Breathe</b>In, and slowly out</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe220;</span><span><b>Notice it</b>Let the urge be there</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe74e;</span><span><b>Focus</b>Two small games</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe73a;</span><span><b>Move</b>Two minutes, standing up</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe2a8;</span><span><b>My reasons</b>In your words or photos</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe326;</span><span><b>Note to myself</b>Your own voice</span></li>
+              <li><span class="ic" aria-hidden="true">&#xe3b8;</span><span><b>Call</b>The person you chose</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>Then one honest question</h2>
+            <p>How is it now? Every answer is a good one. Try them.</p>
+            <div class="answers">
+              <button type="button" data-say="passed">It passed</button>
+              <button type="button" data-say="strong">Still strong</button>
+              <button type="button" data-say="smoked">I smoked</button>
+            </div>
+            <p class="reply" id="reply" aria-live="polite">Pick one to see what Keeplight does.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="passed">
+          <div class="panel">
+            <h2>It passed. You stayed.</h2>
+            <p>The clouds open from the lamp outwards, and a new lantern floats down to the shore. One for every craving you ride out. They never go dark.</p>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>Day 1. The coast is lost in smog</h2>
+            <p>This is where everyone starts. The lighthouse is on, and that is enough for today.</p>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>Day 30. You can see the village</h2>
+            <p>Every smoke-free day thins the air. Windows light up, a boat comes back, something grows by the path.</p>
+          </div>
+        </section>
+
+        <section class="chapter">
+          <div class="panel">
+            <h2>Day 365. It is a different place</h2>
+            <p>You did this. Gulls, a heron, dolphins, a tall ship on the horizon, and a shore full of lanterns: all of it from days and cravings you got through.</p>
+          </div>
+        </section>
+      </div>
     </div>
 
-    <!-- ================= HOW SOS WORKS ================= -->
-    <section class="section" id="sos" aria-labelledby="sos-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">How SOS works</p>
-          <h2 id="sos-title">Three minutes. One wave. <span class="gradient-text">You ride it.</span></h2>
-          <p class="lead">A craving usually rises, peaks and fades. SOS stays with you for three minutes. If it is still strong after that, another round with another tool is one tap away.</p>
-        </div>
-
-        <div class="sos-layout">
-          <div class="wave-card reveal" data-delay="1">
-            <h3>The craving wave</h3>
-            <p>It builds, it peaks, it fades. In the app it is a storm at sea, and you keep the light on. Each one you ride out puts a lantern on the shore.</p>
-            <svg class="craving-wave" viewBox="0 0 400 190" role="img" aria-label="Illustration: craving intensity rising to a peak around the first minute, then falling over three minutes">
-              <defs>
-                <linearGradient id="waveGrad" x1="0" x2="1">
-                  <stop offset="0" stop-color="#FFC55C"/>
-                  <stop offset=".4" stop-color="#FBBF24"/>
-                  <stop offset="1" stop-color="#7FD6C2"/>
-                </linearGradient>
-                <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#FFC55C" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#FFC55C" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <line class="axis" x1="20" y1="160" x2="390" y2="160"/>
-              <path class="area" d="M20 150 C 70 140, 100 40, 150 34 S 260 120, 390 150 L 390 160 L 20 160 Z"/>
-              <path class="curve" d="M20 150 C 70 140, 100 40, 150 34 S 260 120, 390 150"/>
-              <text class="peak" x="150" y="22" text-anchor="middle">peak</text>
-              <text x="20" y="180">0:00</text>
-              <text x="138" y="180">1:00</text>
-              <text x="256" y="180">2:00</text>
-              <text x="360" y="180">3:00</text>
-            </svg>
-            <div class="breath">
-              <div class="breath-circle" aria-hidden="true"></div>
-              <div>
-                <div class="breath-label" id="breath-label" aria-live="off">Breathe in</div>
-                <small>Try it now: follow the circle for a few breaths.</small>
-              </div>
-            </div>
+    <section class="day" id="app">
+      <div class="wrap">
+        <h2 class="big">The rest is for calm days</h2>
+        <p class="lead">Between storms, five minutes here and there make the next one easier.</p>
+        <div class="tour">
+          <div class="steps">
+            <article class="step" data-shot="0">
+              <h3>Today</h3>
+              <p class="claim">Open it and know what to do.</p>
+              <p>Your smoke-free days, one thing worth doing now, and the button for a craving. That is the whole screen.</p>
+              <img class="phone inline" src="assets/app-today.webp" alt="The Today screen: the coast, 28 smoke-free days and a button that says I have a craving" width="660" height="1435" loading="lazy">
+            </article>
+            <article class="step" data-shot="1">
+              <h3>Patterns</h3>
+              <p class="claim">It learns when your storms come.</p>
+              <p>After a while you see your hard hours, what set them off and which tool helped. It always says what it is based on, and stays quiet until there is enough to go on.</p>
+              <img class="phone inline" src="assets/app-patterns.webp" alt="The Patterns screen: be ready around 13:00 to 15:00" width="660" height="1435" loading="lazy">
+            </article>
+            <article class="step" data-shot="2">
+              <h3>My plan</h3>
+              <p class="claim">Decide now, while it is easy.</p>
+              <p>“If I have a coffee, I will drink it standing at the window.” Write a few of these, add your reasons and one person to call. There are 34 lessons too, each about a minute.</p>
+              <img class="phone inline" src="assets/app-plan.webp" alt="The My plan screen with two if-then plans, reasons and a contact" width="660" height="1435" loading="lazy">
+            </article>
+            <article class="step" data-shot="3">
+              <h3>Reminders</h3>
+              <p class="claim">A quiet word before the hard hour.</p>
+              <p>A short message shortly before your usual hard times. Three a day at most, five in the first three days, and you can change that. Quiet at night. Nothing on your lock screen mentions smoking.</p>
+              <img class="phone inline" src="assets/app-reminders.webp" alt="The Reminders screen with switches for each kind of message" width="660" height="1435" loading="lazy">
+            </article>
+            <article class="step" data-shot="4">
+              <h3>Keeper</h3>
+              <p class="claim">A reason to come back that isn’t guilt.</p>
+              <p>Small things to do each day, ranks that are never taken away, and boats and animals that return to your coast. There is nothing to buy with real money.</p>
+              <img class="phone inline" src="assets/app-keeper.webp" alt="The Keeper screen: a copper badge with a lighthouse, and three small tasks" width="660" height="1435" loading="lazy">
+            </article>
           </div>
-
-          <div>
-            <ol class="timeline">
-              <li class="reveal" data-delay="1">
-                <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
-                <div>
-                  <span class="step-time">First thing on screen</span>
-                  <h3>Breathe</h3>
-                  <p>In, and slowly out, with light, vibration and a calm voice in step, so you can follow with your eyes closed. Feeling dizzy? Stop and breathe normally.</p>
-                </div>
-              </li>
-              <li class="reveal" data-delay="2">
-                <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span>
-                <div>
-                  <span class="step-time">Any time</span>
-                  <h3>Focus, notice, move</h3>
-                  <p>Two small games for a busy mind, a short exercise in letting an urge be there, or two minutes of moving. Switch whenever you like; the time keeps running.</p>
-                </div>
-              </li>
-              <li class="reveal" data-delay="3">
-                <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>
-                <div>
-                  <span class="step-time">In your own words</span>
-                  <h3>Your voice, your reasons, your person</h3>
-                  <p>A note you recorded for yourself, the reasons you wrote or photographed, or a call to the one person you chose.</p>
-                </div>
-              </li>
-            </ol>
-            <p class="anchor-note reveal" data-delay="4"><strong>Something to hold.</strong> Rest a thumb on the light while you breathe. Letting go is fine.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FEATURES ================= -->
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="eyebrow">Everything in one calm place</p>
-          <h2 id="features-title">Built for the hard moments <span class="gradient-text">and the long run</span></h2>
-          <p class="lead">Small, focused tools that help you notice patterns, celebrate progress and prepare for the next craving.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="card reveal" data-delay="1">
-            <div class="icon-tile red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></div>
-            <h3>One-tap SOS</h3>
-            <p>Three guided minutes, from the app, a widget, Siri or the Action button. The first thing you see is help, not a question.</p>
-          </article>
-          <article class="card reveal" data-delay="2">
-            <div class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
-            <h3>A coast that grows</h3>
-            <p>Your smoke-free days, one thing to do now, and a living coast: the smog thins, windows light up and animals return.</p>
-          </article>
-          <article class="card reveal" data-delay="3">
-            <div class="icon-tile green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-8-8"/><path d="M20 4v5h-5"/></svg></div>
-            <h3>Days that stay yours</h3>
-            <p>The total of smoke-free days never goes down. The time since the last cigarette is shown too, smaller and honest.</p>
-          </article>
-          <article class="card reveal" data-delay="1">
-            <div class="icon-tile amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg></div>
-            <h3>Patterns</h3>
-            <p>When cravings come, how strong they are and what helped. Nothing is claimed before there is enough to go on.</p>
-          </article>
-          <article class="card reveal" data-delay="2">
-            <div class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-            <h3>Few, quiet reminders</h3>
-            <p>A short message before your usual hard hours. Three a day by default, five in the first three days, quiet at night.</p>
-          </article>
-          <article class="card reveal" data-delay="3">
-            <div class="icon-tile green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
-            <h3>Something to save for</h3>
-            <p>Name something real and its price, and watch your savings fill the jar. The amount is an estimate, and says so.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SLIPS ================= -->
-    <section class="section slips" id="slips" aria-labelledby="slips-title">
-      <div class="container slips-grid">
-        <div class="reveal">
-          <p class="eyebrow">Slips aren't failure</p>
-          <h2 id="slips-title">A slip is data, <span class="gradient-text">not a verdict.</span></h2>
-          <p class="lead">A slip can happen to anyone. Keeplight treats it as something to learn from, never something to be ashamed of.</p>
-          <ul class="slips-points">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8"/><path d="M20 4v5h-5"/></svg>
-              <div><strong>Nothing is taken back</strong>Your smoke-free days, lanterns and places all stay.</div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h6M9 15h4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
-              <div><strong>A debrief under a minute</strong>What happened, what was missing, and one change to the plan.</div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>
-              <div><strong>A plan for next time</strong>Your answers become a concrete plan, ready for the next time that trigger shows up.</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="debrief reveal" data-delay="2" role="img" aria-label="Example slip debrief: one cigarette, trigger stress at work, what would have helped: SOS earlier. Plan: when work stress builds, open SOS before stepping outside. All smoke-free days stay.">
-          <div aria-hidden="true">
-            <div class="debrief-head">
-              <h3>Slip debrief</h3>
-              <span class="tag">Nothing taken back</span>
-            </div>
-            <div class="q">
-              <div class="q-label">1. How many?</div>
-              <div class="chips"><span class="chip on">1</span><span class="chip">2</span><span class="chip">3+</span></div>
-            </div>
-            <div class="q">
-              <div class="q-label">2. What triggered it?</div>
-              <div class="chips"><span class="chip">Coffee</span><span class="chip on">Stress at work</span><span class="chip">Social</span><span class="chip">Alcohol</span></div>
-            </div>
-            <div class="q">
-              <div class="q-label">3. What would have helped?</div>
-              <div class="chips"><span class="chip on">SOS earlier</span><span class="chip">A walk</span><span class="chip">Texting a friend</span></div>
-            </div>
-            <div class="plan"><b>Plan for next time</b>When work stress builds, open SOS before stepping outside.</div>
-            <div class="never-reset">
-              <svg class="mini-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" stroke="#1B2540"/><circle cx="22" cy="22" r="18" stroke="#FFC55C" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="3.4"/></svg>
-              <span><strong>28 smoke-free days</strong> &middot; all of them still yours</span>
+          <div class="frame" aria-hidden="true">
+            <div class="phone">
+              <img src="assets/app-today.webp" alt="" width="660" height="1435" loading="lazy" class=on>
+              <img src="assets/app-patterns.webp" alt="" width="660" height="1435" loading="lazy">
+              <img src="assets/app-plan.webp" alt="" width="660" height="1435" loading="lazy">
+              <img src="assets/app-reminders.webp" alt="" width="660" height="1435" loading="lazy">
+              <img src="assets/app-keeper.webp" alt="" width="660" height="1435" loading="lazy">
             </div>
           </div>
         </div>
+        <p class="small">Screens from the app, with example entries.</p>
       </div>
     </section>
 
-    <!-- ================= MILESTONES ================= -->
-    <section class="section" id="milestones" aria-labelledby="milestones-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Health milestones</p>
-          <h2 id="milestones-title">Your body starts thanking you <span class="gradient-text">in 20 minutes.</span></h2>
-          <p class="lead">Twelve places along the shore, based on public information from the NHS and the WHO. Add a photo at any of them if you like; it stays on your phone.</p>
+    <section class="slip" id="slip">
+      <div class="wrap two">
+        <div>
+          <h2 class="big">A slip takes nothing away</h2>
+          <p class="lead">You don’t go back to zero. Thirty days with two slips are twenty-eight smoke-free days, because that is what happened.</p>
+          <p>You look at it for under a minute, change one thing in your plan, and go on. The days, the lanterns and the places you reached all stay yours.</p>
         </div>
-
-        <div class="milestones-scroller reveal" data-delay="1" tabindex="0" role="region" aria-label="Health milestones, scrollable">
-          <div class="milestone"><div class="when">20 min</div><p>Heart rate and blood pressure begin to drop.</p></div>
-          <div class="milestone"><div class="when">8 hours</div><p>Carbon monoxide in your blood has roughly halved.</p></div>
-          <div class="milestone"><div class="when">48 hours</div><p>Carbon monoxide at non-smoker levels. Taste and smell improving.</p></div>
-          <div class="milestone"><div class="when">72 hours</div><p>Breathing may feel easier as your airways relax.</p></div>
-          <div class="milestone"><div class="when">2 weeks</div><p>Circulation and lung function start to improve.</p></div>
-          <div class="milestone"><div class="when">1 month</div><p>Coughing and shortness of breath begin to decrease.</p></div>
-          <div class="milestone"><div class="when">12 weeks</div><p>The 2–12 week window of circulation and lung improvements is complete.</p></div>
-          <div class="milestone"><div class="when">9 months</div><p>The window of reduced coughing and breathlessness is complete.</p></div>
-          <div class="milestone"><div class="when">1 year</div><p>Risk of coronary heart disease is about half that of a smoker.</p></div>
-          <div class="milestone"><div class="when">5 years</div><p>Stroke risk keeps falling toward a non-smoker's.</p></div>
-        </div>
-        <p class="fine-print">Population averages from public health bodies, not predictions for you. Places you reached stay reached; the ones ahead count from your last cigarette.</p>
-
-        <div class="milestone-extras">
-          <article class="card reveal" data-delay="1" id="wishlist-card">
-            <div class="icon-tile green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-            <h3>Something to save for</h3>
-            <p>Your savings fill it, as an estimate.</p>
-            <ul class="wishlist" aria-label="Example wishlist">
-              <li><span>Cinema tickets</span><span class="done">Ready</span><span class="wbar"><i data-w="100"></i></span></li>
-              <li><span>New running shoes</span><span class="muted">68%</span><span class="wbar"><i data-w="68"></i></span></li>
-              <li><span>Weekend away</span><span class="muted">12%</span><span class="wbar"><i data-w="12"></i></span></li>
-            </ul>
-          </article>
-          <article class="card reveal" data-delay="2">
-            <div class="icon-tile amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <h3>When cravings hit</h3>
-            <p>See your hard hours, and make a plan for them.</p>
-            <div class="hours" role="img" aria-label="Example chart of cravings by time of day with peaks in the morning and after lunch">
-              <i style="--h:30%"></i><i style="--h:88%" class="hot"></i><i style="--h:55%"></i><i style="--h:34%"></i>
-              <i style="--h:42%"></i><i style="--h:80%" class="hot"></i><i style="--h:46%"></i><i style="--h:30%"></i>
-              <i style="--h:38%"></i><i style="--h:60%"></i><i style="--h:44%"></i><i style="--h:20%"></i>
-            </div>
-            <div class="hours-axis" aria-hidden="true"><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>
-          </article>
-        </div>
+        <figure class="month reveal">
+          <div class="dots" role="img" aria-label="Thirty days as lights. Day 12 and day 21 had a cigarette, the other twenty-eight are lit."><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11" class=off></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20" class=off></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i></div>
+          <figcaption><b id="kept">28</b> smoke-free days, still yours</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ================= PRIVACY ================= -->
-    <section class="section" id="privacy" aria-labelledby="privacy-title">
-      <div class="container">
-        <div class="privacy-panel reveal">
-          <div>
-            <svg class="shield" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <path d="M60 10 98 24v30c0 26-16 44-38 56C38 98 22 80 22 54V24z" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="rgba(94,234,212,.08)"/>
-              <rect x="44" y="54" width="32" height="26" rx="5" stroke="currentColor" stroke-width="4"/>
-              <path d="M50 54v-7a10 10 0 0 1 20 0v7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <p class="eyebrow">Privacy</p>
-            <h2 id="privacy-title">Your data never <span class="gradient-text">leaves your phone.</span></h2>
-            <p class="lead">Quitting is personal. Keeplight was built so that nobody else, including us, ever sees your cravings, slips or voice notes.</p>
-            <p><a href="privacy.html">Read the privacy policy</a></p>
-          </div>
-          <ul class="privacy-list">
-            <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M5 12.6a10 10 0 0 1 5.2-2.7"/></svg></span><div><strong>100% offline</strong><span>The app works without an internet connection. There is no server to send anything to.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></svg></span><div><strong>No account, no sign-up</strong><span>No email, no phone number, no password. Just open it and start.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/><path d="M3 3l18 18"/></svg></span><div><strong>No ads, no analytics, no trackers</strong><span>Nothing watches how you use the app.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><strong>Stored on-device only</strong><span>Your log lives in a local database. Voice notes and selfies never leave the phone.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 15h10l1-15"/></svg></span><div><strong>Delete everything, anytime</strong><span>"Delete everything" in Settings wipes it all. You can save a backup file first.</span></div></li>
-          </ul>
+    <section class="journey" id="journey">
+      <div class="wrap">
+        <h2 class="big">Your body starts in twenty minutes</h2>
+        <p class="lead">Twelve places along the shore show what tends to happen, and when. Take a photo at any of them if you like. It stays on your phone.</p>
+        <div class="path" id="path">
+          <svg aria-hidden="true"><path class="sand"/><path class="todo"/><path class="done"/></svg>
+          <canvas id="gale" width="192" height="192" aria-hidden="true"></canvas>
+          <ol>
+            <li><b>20 minutes</b><h3>The pulse slows</h3><p>Your heart rate and blood pressure drop, and your pulse starts to return to normal.</p><span class="small">WHO</span></li>
+            <li><b>8 hours</b><h3>More oxygen</h3><p>The carbon monoxide in your blood has fallen by about half, and your oxygen level is recovering.</p><span class="small">NHS</span></li>
+            <li><b>48 hours</b><h3>Taste and smell</h3><p>The carbon monoxide is down to the level of a non-smoker. The lungs start to clear out mucus, and taste and smell improve.</p><span class="small">NHS</span></li>
+            <li><b>72 hours</b><h3>Easier breath</h3><p>The tubes in the lungs begin to relax, so breathing can feel easier. Energy goes up.</p><span class="small">NHS</span></li>
+            <li><b>2 weeks</b><h3>Better circulation</h3><p>Somewhere between 2 and 12 weeks, blood reaches the heart and muscles better and the lungs work better.</p><span class="small">WHO</span></li>
+            <li><b>1 month</b><h3>Less coughing</h3><p>Between 1 and 9 months, coughing and shortness of breath become less.</p><span class="small">WHO</span></li>
+            <li><b>12 weeks</b><h3>The hill gets shorter</h3><p>By now circulation and lung function have usually improved. Walking and running can feel easier.</p><span class="small">NHS</span></li>
+            <li><b>9 months</b><h3>Room to breathe</h3><p>Coughing, wheezing and breathing problems improve as the lungs work up to 10% better.</p><span class="small">NHS</span></li>
+            <li><b>1 year</b><h3>Half the risk</h3><p>The added risk of coronary heart disease is about half that of someone who smokes.</p><span class="small">WHO</span></li>
+            <li><b>5 years</b><h3>A calmer map</h3><p>5 to 15 years after stopping, the risk of a stroke falls to that of a non-smoker.</p><span class="small">WHO</span></li>
+            <li><b>10 years</b><h3>Clear water</h3><p>The risk of lung cancer falls to about half that of someone who smokes.</p><span class="small">WHO</span></li>
+            <li><b>15 years</b><h3>The far light</h3><p>The risk of coronary heart disease is that of a non-smoker.</p><span class="small">WHO</span></li>
+          </ol>
         </div>
+        <p class="small note">Averages from large groups of people, not a promise for you. Your body has its own pace. Places ahead count from your last cigarette; places you reached stay reached.</p>
       </div>
     </section>
 
-    <!-- ================= FAQ ================= -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Questions, answered</h2>
+    <section class="private" id="privacy">
+      <div class="wrap two">
+        <div>
+          <h2 class="big">It never goes online</h2>
+          <p class="lead">There is no server, so there is nothing to send and nobody to read it. Not even us.</p>
+          <p><a href="privacy.html">Read the privacy policy</a></p>
         </div>
-        <div class="faq">
-          <details class="reveal">
-            <summary>Does Keeplight need an internet connection?</summary>
-            <div class="answer"><p>No. Keeplight is 100% offline. Everything, including SOS sessions, insights and reminders, runs on your phone.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>Do I need to create an account?</summary>
-            <div class="answer"><p>No. There's no sign-up, email or password. You set your quit date and a few details during setup, and they stay on your device.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>What happens if I slip?</summary>
-            <div class="answer"><p>Log it, and look at it for under a minute: what happened, what was missing, and one change to your plan. Your smoke-free days, lanterns and places stay. A little mist passes over the coast, and the light stays on.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>What is the "note to myself"?</summary>
-            <div class="answer"><p>A short message you can record for the you who is about to give in. It is one tap away in SOS and never plays by itself. It's optional, and the recording stays on your phone.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>Where do the health milestones come from?</summary>
-            <div class="answer"><p>They're based on public information from the World Health Organization and the NHS. They're population averages, not predictions for you personally.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>Which permissions does it ask for?</summary>
-            <div class="answer"><p>All are optional: the microphone for what you record, the camera for your photos, Face ID if you want your photos locked, and notifications for reminders. You can use Keeplight without granting any of them.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>Is Keeplight a medical treatment?</summary>
-            <div class="answer"><p>No. Keeplight is self-help and has not been tested in a clinical study. It does not replace advice from a doctor, pharmacist or stop-smoking service, and it works well alongside them.</p></div>
-          </details>
-        </div>
+        <ul class="facts">
+          <li><span class="ic" aria-hidden="true">&#xe4d0;</span><span><b>No account</b>No email, no phone number, no password.</span></li>
+          <li><span class="ic" aria-hidden="true">&#xe2fa;</span><span><b>No ads, no tracking</b>Nothing watches how you use it.</span></li>
+          <li><span class="ic" aria-hidden="true">&#xe0ce;</span><span><b>Discreet</b>Reminders and widgets never mention smoking.</span></li>
+          <li><span class="ic" aria-hidden="true">&#xe4a6;</span><span><b>Yours to delete</b>“Delete everything” in Settings does exactly that.</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ================= CTA ================= -->
-    <section class="section" id="download" aria-labelledby="download-title">
-      <div class="container">
-        <div class="cta reveal">
-          <img src="assets/icon-192.png" alt="Keeplight app icon" width="88" height="88">
-          <h2 id="download-title">The next craving is coming.<br><span class="gradient-text">Be ready for it.</span></h2>
-          <p class="lead">Keeplight is coming soon to iPhone and Android.</p>
-          <div class="store-buttons">
-            <!-- STORE LINKS: replace href="#download" with the real store URLs when live. -->
-            <a class="store-btn" href="#download" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <span class="store-text"><small>Coming soon</small><strong>App Store</strong></span>
-            </a>
-            <a class="store-btn" href="#download" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg>
-              <span class="store-text"><small>Coming soon</small><strong>Google Play</strong></span>
-            </a>
-          </div>
-        </div>
+    <section class="questions" id="questions">
+      <div class="wrap">
+        <h2 class="big">Questions</h2>
+        <details><summary>Does it need the internet?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>No. SOS, patterns, lessons and reminders all run on your phone. Links to health sources open your browser, and only when you tap them.</p></details>
+        <details><summary>What happens if I smoke?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>You log it and look at it for under a minute: what happened, what was missing, and one change to your plan. Your other smoke-free days, your lanterns, places and rank all stay. A little mist passes over the coast, and the light stays on.</p></details>
+        <details><summary>Can I use it with patches, gum or medicine?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>Yes. They can make quitting easier, and using them never counts as a slip. A pharmacist or doctor can tell you what suits you.</p></details>
+        <details><summary>What if the craving is still there after three minutes?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>You say so, and go one more round with a different tool. You can also call the person you chose, straight from that screen.</p></details>
+        <details><summary>Which permissions does it ask for?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>Only when you use something that needs them: microphone for recordings, camera for photos, Face ID to lock your photos, notifications for reminders. The app works without any of them.</p></details>
+        <details><summary>Can I move to a new phone?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>Yes. Save a backup file in Settings, with your entries, photos and recordings, and restore it on the new phone. The file is not encrypted, so keep it somewhere safe.</p></details>
+        <details><summary>Who is it for?<span class="ic" aria-hidden="true">&#xe136;</span></summary><p>Adults who want to stop smoking, or have just stopped. You can also set a quit day in the future and prepare for it.</p></details>
+      </div>
+    </section>
+
+    <section class="last">
+      <canvas id="night" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h2 class="big">Another storm will come. You will know what to do.</h2>
+        <!-- STORE LINKS: when the app is live, replace this line with links to the App Store and Google Play. -->
+        <p class="soon">Coming soon to iPhone and Android</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>Keeplight</span></a>
-          <p class="disclaimer"><strong>Disclaimer.</strong> Keeplight is a self-help support tool, not medical treatment. It does not replace advice from a doctor, pharmacist or stop-smoking service.</p>
-        </div>
-        <nav aria-label="Footer">
-          <h2>Explore</h2>
-          <ul>
-            <li><a href="#sos">How SOS works</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#milestones">Milestones</a></li>
-            <li><a href="privacy.html">Privacy policy</a></li>
-          </ul>
-        </nav>
+  <footer>
+    <div class="wrap">
+      <p class="care"><strong>Keeplight is self-help, not medical treatment.</strong> It has not been tested in a clinical study. A doctor, pharmacist or stop-smoking service can help more than an app alone. Speak to a doctor first if you are pregnant, have a heart or mental health condition, or take medicine regularly.</p>
+      <div class="cols">
         <div>
           <h2>Sources</h2>
           <ul>
-            <li><a href="https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation" rel="noopener noreferrer">WHO: Tobacco — health benefits of smoking cessation</a></li>
-            <li><a href="https://www.nhs.uk/better-health/quit-smoking/" rel="noopener noreferrer">NHS Better Health: Quit smoking</a></li>
-            <li><a href="https://doi.org/10.1016/j.xcrm.2022.100895" rel="noopener noreferrer">Balban et al. (2023), Cell Reports Medicine: brief structured respiration practices</a></li>
+            <li><a href="https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation" rel="noopener noreferrer">WHO: health benefits of smoking cessation</a></li>
+            <li><a href="https://www.nhs.uk/better-health/quit-smoking/" rel="noopener noreferrer">NHS Better Health: quit smoking</a></li>
+            <li><a href="https://doi.org/10.1016/j.xcrm.2022.100895" rel="noopener noreferrer">Balban et al., 2023: slow breathing practices</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Keeplight</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="#top">Back to top</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; <span class="year">2026</span> Keeplight. Made with care, without trackers.</span>
-        <a href="#top">Back to top</a>
-      </div>
+      <p class="small">&copy; 2026 Keeplight. This website sets no cookies and loads nothing from anyone else.</p>
     </div>
   </footer>
 </body>

@@ -5,15 +5,20 @@ and no third-party requests (no CDNs, web fonts or analytics), in keeping with t
 
 ```
 website/
-├── index.html        Landing page
+├── index.html        Landing page: nine scroll scenes, then the app, slips, body, privacy, questions
 ├── privacy.html      Privacy policy
 ├── 404.html          Not-found page (GitHub Pages serves it for missing paths)
 ├── styles.css        All styles
-├── main.js           Nav menu, scroll reveal, live demo timer, breathing label
+├── coast.js          The coast, weather, animals and Gale on a canvas, ported from lib/features/coast
+├── main.js           Scroll scenes, breathing guide, journey path, small demos, menu
 ├── site.webmanifest  Web app manifest
 ├── robots.txt
-└── assets/           App icons (favicon, apple-touch-icon, 192/512 PNGs)
+└── assets/           Font, icons, app screens (app-*.webp, demo profile day30), share picture
 ```
+
+`KEYS` in `main.js` holds one line per scene (hour, days, storm, lanterns...); the scroll position mixes them.
+Motion can be paused on the page, and people who ask for reduced motion get still scenes.
+Without JavaScript all text stays readable.
 
 ## Preview locally
 
@@ -39,5 +44,5 @@ One-time setup in the GitHub repository:
 
 ## When the app is live
 
-Search for `STORE LINKS` in `index.html`. Replace each `href="#download"` on the store buttons with the
-real App Store / Google Play URLs, remove `aria-disabled="true"`, and change the "Coming soon" label.
+Search for `STORE LINKS` in `index.html` (two places) and replace the "Coming soon" line with links to the App Store and
+Google Play. Social networks need a full address in `og:image`, so put the domain in front of `assets/og.jpg` once it is known.
