@@ -500,7 +500,12 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
               children: [
                 Flexible(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 26, 24, 12),
+                    padding: EdgeInsets.fromLTRB(
+                      24,
+                      size.height < 640 ? 14 : 26,
+                      24,
+                      12,
+                    ),
                     child: Swap(
                       child: KeyedSubtree(
                         key: ValueKey((_stage, _tool, _round, _settled)),

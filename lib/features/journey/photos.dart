@@ -472,7 +472,16 @@ class PhotoPage extends StatelessWidget {
         final store = context.watch<AppStore>();
         final m = Milestone.fromId(id);
         final photo = store.selfies[id];
-        if (m == null || photo == null) return const SubPage(children: []);
+        if (m == null || photo == null) {
+          return SubPage(
+            children: [
+              Empty(
+                title: tr('No photo here'),
+                body: tr('It was deleted, or never taken. Both are fine.'),
+              ),
+            ],
+          );
+        }
         return SubPage(
           title: Content.milestones[m]!.when,
           children: [

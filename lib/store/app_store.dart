@@ -783,7 +783,8 @@ class AppStore extends ChangeNotifier {
       if (s.started) {
         final reached = newlyReached(milestones, s.runMs);
         for (final m in reached) {
-          await _earn('milestone', m.name, now);
+          // The day the body got there, not the day the app was opened.
+          await _earn('milestone', m.name, s.runStart + m.offsetMs);
         }
         // After a long pause only the furthest one is celebrated.
         if (reached.isNotEmpty) show(MilestoneMoment(reached.last));

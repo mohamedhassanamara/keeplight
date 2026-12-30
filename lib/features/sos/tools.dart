@@ -71,7 +71,7 @@ class ToolBar extends StatelessWidget {
                   onTap: () => onPick(t),
                   child: _Seen(
                     on: on,
-                    width: 62 + 18 * scale,
+                    width: 42 + 38 * scale,
                     child: Column(
                       spacing: 5,
                       children: [
@@ -206,8 +206,10 @@ class BreatheTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    // The safety line must be visible without scrolling, also on a small phone.
+    final tight = MediaQuery.sizeOf(context).height < 640;
     return Column(
-      spacing: 14,
+      spacing: tight ? 8 : 14,
       children: [
         ValueListenableBuilder(
           valueListenable: breath,
@@ -221,15 +223,10 @@ class BreatheTool extends StatelessWidget {
             ),
           ),
         ),
-        HoldPad(breath: breath, holding: holding, onHold: onHold),
-        Swap(
-          child: Text(
-            holding
-                ? tr('The light holds with you.')
-                : tr('Hold it, if you like something to hold.'),
-            key: ValueKey(holding),
-            textAlign: TextAlign.center,
-            style: Type.small.copyWith(color: c.muted),
+        SizedBox(
+          height: tight ? 92 : 124,
+          child: FittedBox(
+            child: HoldPad(breath: breath, holding: holding, onHold: onHold),
           ),
         ),
         Text(
@@ -240,6 +237,16 @@ class BreatheTool extends StatelessWidget {
           style: Type.label.copyWith(
             color: c.muted,
             fontWeight: FontWeight.w400,
+          ),
+        ),
+        Swap(
+          child: Text(
+            holding
+                ? tr('The light holds with you.')
+                : tr('Hold it, if you like something to hold.'),
+            key: ValueKey(holding),
+            textAlign: TextAlign.center,
+            style: Type.small.copyWith(color: c.muted),
           ),
         ),
       ],

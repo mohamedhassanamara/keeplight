@@ -39,20 +39,27 @@ class _NumberFieldsState extends State<NumberFields> {
   Widget _step(String label, int v, int min, int max, ValueChanged<int> set) =>
       Semantics(
         container: true,
-        value: '$v',
-        label: label,
+        explicitChildNodes: true,
         child: Row(
           children: [
-            Expanded(child: Text(label, style: Type.body)),
+            Expanded(
+              child: Semantics(
+                container: true,
+                label: '$label, $v',
+                excludeSemantics: true,
+                child: Text(label, style: Type.body),
+              ),
+            ),
             IconTap(
               Ic.minus,
-              label: tr('Fewer'),
+              label: tr('Fewer: {what}', {'what': label}),
               onTap: v > min ? () => set(v - 1) : null,
             ),
             SizedBox(
               width: 44,
               child: Text(
                 '$v',
+                semanticsLabel: '',
                 textAlign: TextAlign.center,
                 style: Type.heading.copyWith(
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -61,7 +68,7 @@ class _NumberFieldsState extends State<NumberFields> {
             ),
             IconTap(
               Ic.plus,
-              label: tr('More'),
+              label: tr('More: {what}', {'what': label}),
               onTap: v < max ? () => set(v + 1) : null,
             ),
           ],
@@ -94,15 +101,20 @@ class _NumberFieldsState extends State<NumberFields> {
             spacing: 10,
             children: [
               Expanded(
-                child: TextField(
-                  controller: _price,
-                  style: Type.strong,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(hintText: tr('Price of a pack')),
-                  onChanged: (t) => widget.onChanged(
-                    s.copyWith(packPrice: parseDecimal(t) ?? 0),
+                child: Semantics(
+                  container: true,
+                  child: TextField(
+                    controller: _price,
+                    style: Type.strong,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: tr('Price of a pack'),
+                    ),
+                    onChanged: (t) => widget.onChanged(
+                      s.copyWith(packPrice: parseDecimal(t) ?? 0),
+                    ),
                   ),
                 ),
               ),

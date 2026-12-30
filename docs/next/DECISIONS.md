@@ -10,3 +10,17 @@
 8. **The voice note no longer plays by itself.** It is private and used to play out loud even in silent mode. It is one tap.
 9. **No CDC claims**: the site refused automated access. NHS and WHO cover every milestone.
 10. **Localisation** follows Holdfast: the English sentence is the key, `tool/l10n.dart` collects them into `assets/l10n/en.json`, longer content is in `assets/content/<language>/`.
+11. **Cravings logged before the update** give a one-time welcome of 10 XP each, 900 at most, so an existing user does not start as a beginner and does not skip the ranks either.
+12. **Backups by the system**: Android's automatic cloud backup is off. On iOS the app's data is part of the phone's own backup, as for any app; About says so. The export file is the way to move everything by hand.
+13. **Sound**: app sounds and the guide respect the silent switch. A recording the user made plays aloud when they press play, because they asked for it.
+14. **Two focus games instead of four.** Signal flags (the Stroop task, with a shape for every colour) and the lantern row. Two good ones beat four thin ones.
+15. **Nothing outside the app names smoking**: widgets, shortcuts and reminders say "Open the light" or similar, unless the user allows clear reminder texts.
+16. **Leaving SOS after 40 seconds** asks the one question first; before that it simply closes. A craving is never lost, and nobody is held.
+17. **Quests are fixed for the day** once drawn, so the list does not change under the user's finger.
+18. **Practice** opens the same SOS without logging, XP for a craving, or a lantern.
+19. **The recorded guide speaks English only.** In other languages the captions are translated and the voice stays off until lines are recorded.
+20. **Breathe is always first in SOS** because it works without reading. What helped this person comes next; a check mark shows the best two after five uses.
+21. **Weeks are compared only when finished**, so a Tuesday never looks like a triumph over last week.
+22. **Emergency numbers** are listed only for regions where an official page was opened; everywhere else a directory link is offered. Details in `HEALTH_SOURCES.md`.
+23. **Notification permission** is asked only when reminders are switched on, never as a surprise.
+24. **The end of SOS** steps back from the lamp to show the whole shore. The optional questions come after the lantern has landed, so they do not cover it.

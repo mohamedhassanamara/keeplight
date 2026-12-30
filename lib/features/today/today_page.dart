@@ -83,6 +83,7 @@ class TodayPage extends StatelessWidget {
                     start: 14,
                     end: 90,
                     bottom: 6,
+                    top: MediaQuery.paddingOf(context).top + 56,
                     child: _GaleSays(store: store),
                   ),
               ],
@@ -156,57 +157,66 @@ class _GaleSaysState extends State<_GaleSays> {
         : s.riskSoon() != null || s.phase == Phase.before
         ? GaleMood.curious
         : GaleMood.idle;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Gale(
-          size: 84,
-          mood: mood,
-          outfit: s.equipped(ShopSlot.outfit),
-          onTap: () {
-            setState(() {
-              _open = !_open || line == null;
-              _poked = true;
-            });
-            _timer?.cancel();
-            _timer = Timer(const Duration(seconds: 2), () {
-              if (mounted) setState(() => _poked = false);
-            });
-          },
-        ),
-        Flexible(
-          child: AnimatedScale(
-            scale: _open && line != null ? 1 : 0,
-            alignment: AlignmentDirectional.bottomStart.resolve(
-              Directionality.of(context),
-            ),
-            duration: Motion.of(context, Motion.base),
-            curve: _open ? Motion.settle : Motion.leave,
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 34),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: context.c.surface,
-                borderRadius: const BorderRadiusDirectional.only(
-                  topStart: Radius.circular(18),
-                  topEnd: Radius.circular(18),
-                  bottomEnd: Radius.circular(18),
-                  bottomStart: Radius.circular(4),
-                ),
+    return LayoutBuilder(
+      builder: (context, room) => Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Gale(
+            size: 84,
+            mood: mood,
+            outfit: s.equipped(ShopSlot.outfit),
+            onTap: () {
+              setState(() {
+                _open = !_open || line == null;
+                _poked = true;
+              });
+              _timer?.cancel();
+              _timer = Timer(const Duration(seconds: 2), () {
+                if (mounted) setState(() => _poked = false);
+              });
+            },
+          ),
+          Flexible(
+            child: AnimatedScale(
+              // No bubble where it would cover the buttons above.
+              scale: _open && line != null && room.maxHeight > 124 ? 1 : 0,
+              alignment: AlignmentDirectional.bottomStart.resolve(
+                Directionality.of(context),
               ),
-              child: Swap(
-                child: Text(
-                  line ?? '',
-                  key: ValueKey(line),
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: Type.small,
+              duration: Motion.of(context, Motion.base),
+              curve: _open ? Motion.settle : Motion.leave,
+              child: Container(
+                margin: const EdgeInsets.only(bottom: 34),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: context.c.surface,
+                  borderRadius: const BorderRadiusDirectional.only(
+                    topStart: Radius.circular(18),
+                    topEnd: Radius.circular(18),
+                    bottomEnd: Radius.circular(18),
+                    bottomStart: Radius.circular(4),
+                  ),
+                ),
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.25,
+                  child: Swap(
+                    child: Text(
+                      line ?? '',
+                      key: ValueKey(line),
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: Type.small,
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -258,6 +258,33 @@ class _InterceptAppState extends State<InterceptApp>
             child: page,
           );
         }
+        // A small phone inside a bigger one, for looking at tight layouts.
+        final small = Demo.option('size') as List?;
+        if (small != null) {
+          final size = Size(
+            (small[0] as num).toDouble(),
+            (small[1] as num).toDouble(),
+          );
+          page = Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox.fromSize(
+              size: size,
+              child: ClipRect(
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: size,
+                    padding: const EdgeInsets.only(top: 20),
+                    viewPadding: const EdgeInsets.only(top: 20),
+                    textScaler: scale == null
+                        ? null
+                        : TextScaler.linear(scale.toDouble()),
+                  ),
+                  child: page,
+                ),
+              ),
+            ),
+          );
+        }
         return page;
       },
     );

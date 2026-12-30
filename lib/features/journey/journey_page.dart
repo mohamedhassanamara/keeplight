@@ -179,7 +179,10 @@ class _ShorePathState extends State<ShorePath>
               _place(context, i, m, w),
             if (reached > 0)
               Positioned(
-                left: here.dx + (here.dx < w / 2 ? 54 : -106),
+                // On the outer side, so the name stays free.
+                left: here.dx < w / 2
+                    ? math.max(6, here.dx - 108)
+                    : math.min(w - 60, here.dx + 54),
                 top: here.dy - 66,
                 child: Gale(size: 54, outfit: widget.outfit),
               ),
@@ -231,11 +234,7 @@ class _ShorePathState extends State<ShorePath>
             else
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                    left: 24,
-                    right: 12,
-                    bottom: i == widget.earned.length - 1 ? 74 : 12,
-                  ),
+                  padding: EdgeInsets.only(left: 24, right: 12, bottom: 12),
                   child: label,
                 ),
               ),
@@ -250,11 +249,7 @@ class _ShorePathState extends State<ShorePath>
             if (left)
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                    left: 12,
-                    right: 24,
-                    bottom: i == widget.earned.length - 1 ? 74 : 12,
-                  ),
+                  padding: EdgeInsets.only(left: 12, right: 24, bottom: 12),
                   child: label,
                 ),
               )
