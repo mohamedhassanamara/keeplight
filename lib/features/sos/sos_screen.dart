@@ -275,9 +275,17 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
     _finale.duration = Motion.reduced(context)
         ? const Duration(milliseconds: 900)
         : const Duration(milliseconds: 4400);
+    _beats = 0;
+    _settled = false;
     Feel.wind(0);
     Feel.play(Sfx.storm);
-    unawaited(_finale.forward(from: 0));
+    unawaited(
+      _finale.forward(from: 0).whenComplete(() async {
+        // A breath to look at the shore before anything is asked.
+        await Future<void>.delayed(const Duration(milliseconds: 1300));
+        if (mounted) setState(() => _settled = true);
+      }),
+    );
     if (store.ready) {
       _event = await store.finishSession(
         rounds: _rounds,
@@ -320,6 +328,9 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
   double _finaleStorm = .5;
   int _beats = 0;
 
+  /// The scene has had its moment; now the optional questions may come.
+  bool _settled = false;
+
   void _finaleBeats() {
     final v = _finale.value;
     double part(double a, double b) => ramp(v, a, b);
@@ -331,7 +342,7 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
       storm: _finaleStorm * (1 - part(.3, .62)),
       lamp: lamp,
       part: part(.21, .58),
-      lanternFall: part(.5, .84),
+      lanternFall: part(.6, .86),
     );
     if (v > .21 && _beats == 0) {
       _beats = 1;
@@ -348,23 +359,36 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
       );
       Feel.say(_rounds.last.outcome == Outcome.passed ? 'passed' : 'weaker');
     }
-    if (v > .84 && _beats == 1) {
+    if (v > .86 && _beats == 1) {
       _beats = 2;
+      final size = context.size!;
+      _sparks.burst(
+        CoastView.newestLanternIn(size, _horizon(size), _lanterns, _zoom, 0),
+        26,
+        const [Color(0xFFFFC55C), Color(0xFFFFF0CB)],
+        speed: 90,
+        up: 60,
+        life: 1.5,
+        size: 5,
+      );
       Feel.settle();
       Feel.play(Sfx.lantern);
     }
-    if (v >= 1) _beats = 0;
   }
 
   // ----------------------------------------------------------------- layout
 
+  /// 0 close to the lamp, 1 far enough back to see the whole shore.
+  double get _back => _stage == _Stage.done
+      ? Motion.change.transform(ramp(_finale.value, .33, .62))
+      : 0;
+  double get _zoom => lerp(1.3, 1, _back);
   double _horizon(Size s) {
-    final k = s.width / 390 * _zoom;
-    return (s.height * .25 + 168 * k) / s.height;
+    final close = (s.height * .25 + 168 * s.width / 390 * 1.3) / s.height;
+    return lerp(close, .5, _back);
   }
 
-  static const _zoom = 1.3;
-  Offset _lampAt(Size s) => CoastView.lampIn(s, _horizon(s), _zoom, 1);
+  Offset _lampAt(Size s) => CoastView.lampIn(s, _horizon(s), _zoom, 1 - _back);
 
   @override
   Widget build(BuildContext context) {
@@ -384,12 +408,15 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
             return Stack(
               children: [
                 Positioned.fill(
-                  child: CoastView(
-                    state: store.ready ? store.coast : const CoastState(),
-                    horizon: _horizon(size),
-                    zoom: _zoom,
-                    center: 1,
-                    weather: _weather,
+                  child: AnimatedBuilder(
+                    animation: _finale,
+                    builder: (_, _) => CoastView(
+                      state: store.ready ? store.coast : const CoastState(),
+                      horizon: _horizon(size),
+                      zoom: _zoom,
+                      center: 1 - _back,
+                      weather: _weather,
+                    ),
                   ),
                 ),
                 Positioned.fill(
@@ -476,12 +503,17 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
                     padding: const EdgeInsets.fromLTRB(24, 26, 24, 12),
                     child: Swap(
                       child: KeyedSubtree(
-                        key: ValueKey((_stage, _tool, _round)),
+                        key: ValueKey((_stage, _tool, _round, _settled)),
                         child: SizedBox(width: double.infinity, child: body),
                       ),
                     ),
                   ),
                 ),
+                if (_stage == _Stage.done && _settled)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 4, 24, 4),
+                    child: LampButton(tr('Done'), onTap: () => leave(context)),
+                  ),
                 if (_stage == _Stage.ride) ...[
                   ToolBar(
                     records: toolRecords(store.toolUses),
@@ -626,6 +658,12 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
     ],
   );
 
+  String get _lanternText => trn(
+    _lanterns,
+    'Your first lantern is on the shore.',
+    'Lantern {n} is on the shore.',
+  );
+
   Widget _done(BuildContext context, AppStore store) {
     final c = context.c;
     final last = _rounds.isEmpty ? Outcome.passed : _rounds.last.outcome;
@@ -639,6 +677,34 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
       );
     }
 
+    if (!_settled) {
+      return AnimatedBuilder(
+        animation: _finale,
+        builder: (_, _) => Column(
+          spacing: 8,
+          children: [
+            Opacity(
+              opacity: ramp(_finale.value, .3, .46),
+              child: Text(
+                last == Outcome.passed
+                    ? tr('It passed. You stayed.')
+                    : tr('Weaker is good. You stayed with it.'),
+                textAlign: TextAlign.center,
+                style: Type.title,
+              ),
+            ),
+            Opacity(
+              opacity: ramp(_finale.value, .84, .96),
+              child: Text(
+                _lanternText,
+                textAlign: TextAlign.center,
+                style: Type.body.copyWith(color: c.lightText),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Column(
       spacing: 14,
       children: [
@@ -650,11 +716,7 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
           style: Type.title,
         ),
         Text(
-          trn(
-            _lanterns,
-            'Your first lantern is on the shore.',
-            'Lantern {n} is on the shore.',
-          ),
+          _lanternText,
           textAlign: TextAlign.center,
           style: Type.body.copyWith(color: c.lightText),
         ),
@@ -679,8 +741,6 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
             onPick: (i) => unawaited(save(e.copyWith(intensity: i))),
           ),
         ],
-        const SizedBox(height: 2),
-        LampButton(tr('Done'), onTap: () => leave(context)),
       ],
     );
   }

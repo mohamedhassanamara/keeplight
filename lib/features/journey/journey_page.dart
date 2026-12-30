@@ -231,7 +231,11 @@ class _ShorePathState extends State<ShorePath>
             else
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 24, right: 12),
+                  padding: EdgeInsets.only(
+                    left: 24,
+                    right: 12,
+                    bottom: i == widget.earned.length - 1 ? 74 : 12,
+                  ),
                   child: label,
                 ),
               ),

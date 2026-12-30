@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -121,7 +122,10 @@ class _MomentScreenState extends State<MomentScreen>
   @override
   Widget build(BuildContext context) => Theme(
     data: buildTheme(Palette.night),
-    child: Builder(builder: _page),
+    child: AnnotatedRegion(
+      value: SystemUiOverlayStyle.light,
+      child: Builder(builder: _page),
+    ),
   );
 
   Widget _page(BuildContext context) {

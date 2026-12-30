@@ -20,8 +20,9 @@ void main() {
   for (final f in Directory(
     'lib',
   ).listSync(recursive: true).whereType<File>()) {
-    if (!f.path.endsWith('.dart') || f.path.endsWith('core/l10n.dart'))
+    if (!f.path.endsWith('.dart') || f.path.endsWith('core/l10n.dart')) {
       continue;
+    }
     final code = f.readAsStringSync().replaceAll(
       RegExp(r'^\s*//.*$', multiLine: true),
       '',

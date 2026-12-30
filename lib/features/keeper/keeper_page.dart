@@ -364,28 +364,41 @@ class _StormArt extends CustomPainter {
           lineOf(const Color(0x99BFD6E4), 1.5),
         );
       }
-      final wide = s.width * (.16 + .3 * force);
+      // Three banks of cloud, the nearest darkest, each one closed shape.
+      final wide = s.width * (.2 + .34 * force);
       for (final (layer, color) in const [
-        (0, Color(0xFF39516A)),
-        (1, Color(0xFF4C6882)),
-        (2, Color(0xFF6B8AA3)),
+        (0, Color(0xFF7D9BB3)),
+        (1, Color(0xFF58758F)),
+        (2, Color(0xFF3A5269)),
       ]) {
-        for (var i = 0; i < 9; i++) {
-          final f = i / 8 * 2 - 1;
-          c.drawCircle(
-            Offset(
-              s.width / 2 + f * wide + 5 * math.sin(t * .4 + i + layer),
-              44 -
-                  layer * 9 -
-                  (1 - f * f) * 12 * force +
-                  2 * math.sin(t * .7 + i * 2),
+        final y = 26.0 + layer * 13, half = wide * (1 - layer * .1);
+        final cloud = Path()
+          ..addRRect(
+            RRect.fromLTRBR(
+              s.width / 2 - half,
+              y - 6,
+              s.width / 2 + half,
+              y + 16,
+              const Radius.circular(11),
             ),
-            (18 + 14 * noise(i, layer + 9)) *
-                (.45 + .55 * force) *
-                (1 - layer * .16),
-            fillOf(color),
+          );
+        for (var i = 0; i < 7; i++) {
+          final f = (i + .5) / 7 * 2 - 1;
+          final r =
+              (15 + 13 * noise(i, layer + 9)) *
+              (.5 + .5 * force) *
+              (1.15 - f * f * .6);
+          cloud.addOval(
+            Rect.fromCircle(
+              center: Offset(
+                s.width / 2 + f * half * .86 + 3 * math.sin(t * .4 + i + layer),
+                y - 2 + 1.5 * math.sin(t * .6 + i * 2),
+              ),
+              radius: r,
+            ),
           );
         }
+        c.drawPath(cloud, fillOf(color));
       }
       final flash = math.max(0.0, math.sin(t * .8) - .985) / .015 * force;
       if (flash > 0) {

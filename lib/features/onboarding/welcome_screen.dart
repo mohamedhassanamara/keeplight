@@ -267,6 +267,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       onBack: () => setState(() => _step--),
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 14,
         children: [
           Meter(
@@ -377,7 +378,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     Rows([
       SwitchRow(
         title: tr('A few quiet reminders'),
-        sub: tr('Three a day at most, never at night'),
+        sub: tr('A few a day at most, never at night'),
         icon: Ic.bell,
         value: _remind,
         onChanged: (v) => setState(() => _remind = v),

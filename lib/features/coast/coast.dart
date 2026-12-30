@@ -124,6 +124,19 @@ class CoastView extends StatefulWidget {
     return o + CoastPainter.lamp * k;
   }
 
+  /// Where the newest of [n] lanterns stands, in a view of [size].
+  static Offset newestLanternIn(
+    Size size,
+    double horizon,
+    int n,
+    double zoom,
+    double center,
+  ) {
+    final (foot, up) = CoastPainter.lanternSpot(math.min(n, 72) - 1, n);
+    return _origin(size, horizon, zoom, center) +
+        (foot - Offset(0, up)) * (size.width / 390 * zoom);
+  }
+
   static Offset _origin(Size size, double horizon, double zoom, double center) {
     final k = size.width / 390 * zoom;
     // Zooming keeps the lighthouse in view.
@@ -666,32 +679,42 @@ class CoastPainter extends CustomPainter {
     );
   }
 
+  static const _onShore = 34;
+
+  /// Foot and height of lantern [i] when [n] are lit in all.
+  static (Offset, double) lanternSpot(int i, int n) {
+    final shown = math.min(n, 72);
+    // Fill the shore evenly, whatever the number.
+    final row = math.min(shown, _onShore);
+    final Offset p;
+    if (i < _onShore) {
+      final f = row < 8 ? .3 + .08 * i : .04 + .9 * (i + .5) / row;
+      p = _shore.getTangentForOffset(_shore.length * f)!.position;
+    } else {
+      // The shore is full: now the way up to the door, on both sides.
+      final j = i - _onShore;
+      final f =
+          .06 + .9 * (j ~/ 2 + .5) / ((n > 72 ? 38 : shown - _onShore) / 2);
+      final at = _way.getTangentForOffset(_way.length * f.clamp(0, 1))!;
+      p = at.position + Offset(j.isEven ? -13.0 - 5 * f : 7.0 + 5 * f, 0);
+    }
+    final near = ramp(p.dy, 0, 150);
+    return (
+      p + Offset(3 + 5 * noise(i, 11), 3 + 5 * noise(i, 13)),
+      7 + 9 * near + 3 * noise(i, 12),
+    );
+  }
+
   void _lanterns(Canvas c, SkyInk ink, Weather w, double t, double m) {
     final n = to.lanterns, before = math.min(from.lanterns, n);
     if (n == 0) return;
-    const onShore = 34;
     final shown = math.min(n, 72);
     final g = Glows();
     final posts = lineOf(mix(ink.land, const Color(0xFF05101A), .55), 1.1);
     final glow = .35 + .65 * math.max(ink.night, w.storm * .8);
     for (var i = 0; i < shown; i++) {
-      // Fill the shore evenly, whatever the number.
-      final row = math.min(shown, onShore);
-      final Offset p;
-      if (i < onShore) {
-        final f = row < 8 ? .3 + .08 * i : .04 + .9 * (i + .5) / row;
-        p = _shore.getTangentForOffset(_shore.length * f)!.position;
-      } else {
-        // The shore is full: now the way up to the door, on both sides.
-        final j = i - onShore;
-        final f =
-            .06 + .9 * (j ~/ 2 + .5) / ((n > 72 ? 38 : shown - onShore) / 2);
-        final at = _way.getTangentForOffset(_way.length * f.clamp(0, 1))!;
-        p = at.position + Offset(j.isEven ? -13.0 - 5 * f : 7.0 + 5 * f, 0);
-      }
-      final near = ramp(p.dy, 0, 150);
-      final up = 7 + 9 * near + 3 * noise(i, 12);
-      final foot = p + Offset(3 + 5 * noise(i, 11), 3 + 5 * noise(i, 13));
+      final (foot, up) = lanternSpot(i, n);
+      final near = ramp(foot.dy, 5, 155);
       final isNew = n > before && i >= shown - (n - before).clamp(0, shown);
       final last = isNew && i == shown - 1 && weather != null;
       final born = last ? w.lanternFall : (isNew ? m : 1.0);
@@ -706,17 +729,21 @@ class CoastPainter extends CustomPainter {
           : foot - Offset(0, up);
       if (!last || born >= 1) c.drawLine(foot, head, posts);
       final fl = 1 + .1 * math.sin(t * (1.6 + noise(i, 7)) + i);
-      final size = (2 + 2 * near) * (last && born < 1 ? 1.6 : 1);
+      final size = (2 + 2 * near) * (last ? 2.6 - 1.6 * ramp(born, .8, 1) : 1);
       g
         ..add(
           head,
           size * 4.3 * fl,
-          const Color(0xFFFFB43D).withValues(alpha: .42 * glow * born),
+          const Color(0xFFFFB43D).withValues(
+            alpha: last && born < 1
+                ? .7 * math.min(1, born * 6)
+                : .42 * glow * born,
+          ),
         )
         ..add(
           head,
           size * 1.9,
-          const Color(0xFFFFEDC2).withValues(alpha: born),
+          const Color(0xFFFFEDC2).withValues(alpha: math.min(1, born * 6)),
         );
     }
     g.paint(c);

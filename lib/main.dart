@@ -15,7 +15,13 @@ import 'services/notifications.dart';
 import 'store/app_store.dart';
 
 Future<void> main() async {
+  final since = Stopwatch()..start();
   final binding = WidgetsFlutterBinding.ensureInitialized();
+  if (!kReleaseMode) {
+    binding.addPostFrameCallback(
+      (_) => debugPrint('First frame after ${since.elapsedMilliseconds} ms'),
+    );
+  }
   LicenseRegistry.addLicense(() async* {
     for (final (name, file) in const [
       ('Readex Pro', 'ReadexPro-OFL'),

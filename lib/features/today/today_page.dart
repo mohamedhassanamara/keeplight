@@ -235,7 +235,11 @@ class _Standing extends StatelessWidget {
         sub: Text(longDate(s.quitAt), style: muted),
       );
     }
-    if (s.smokeFreeDays == 0) return _FirstDay(run: s);
+    // The first 24 hours are counted in hours, also past midnight.
+    if (s.smokeFreeDays == 0 ||
+        (s.runMs < dayMs && s.lastSlipAt == null && store.quits.length < 2)) {
+      return _FirstDay(run: s);
+    }
     return _Big(
       value: s.smokeFreeDays,
       unit: trn(s.smokeFreeDays, 'smoke-free day', 'smoke-free days'),
