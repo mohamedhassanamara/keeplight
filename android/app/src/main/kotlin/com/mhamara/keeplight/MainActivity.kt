@@ -1,4 +1,4 @@
-package com.mhamara.intercept
+package com.mhamara.keeplight
 
 import android.app.Activity
 import android.content.Intent
@@ -12,7 +12,7 @@ import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-/** The channel `intercept/native`; see ios/Runner/NativeBridge.swift. */
+/** The channel `keeplight/native`; see ios/Runner/NativeBridge.swift. */
 class MainActivity : FlutterFragmentActivity() { // fragment: needed by local_auth
     private var channel: MethodChannel? = null
     private var contact: MethodChannel.Result? = null
@@ -21,7 +21,7 @@ class MainActivity : FlutterFragmentActivity() { // fragment: needed by local_au
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         read(intent)
-        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "intercept/native").apply {
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "keeplight/native").apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "lowPower" -> result.success(getSystemService(PowerManager::class.java).isPowerSaveMode)
@@ -39,7 +39,7 @@ class MainActivity : FlutterFragmentActivity() { // fragment: needed by local_au
     }
 
     private fun read(intent: Intent?) {
-        if (intent?.data?.scheme == "intercept" && intent.data?.host == "sos") target = "sos"
+        if (intent?.data?.scheme == "keeplight" && intent.data?.host == "sos") target = "sos"
     }
 
     override fun onNewIntent(intent: Intent) {

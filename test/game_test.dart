@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/domain/game.dart';
-import 'package:intercept/domain/standing.dart';
-import 'package:intercept/domain/time.dart';
-import 'package:intercept/domain/types.dart';
+import 'package:keeplight/domain/game.dart';
+import 'package:keeplight/domain/standing.dart';
+import 'package:keeplight/domain/time.dart';
+import 'package:keeplight/domain/types.dart';
 
 final noon = DateTime(2026, 3, 4, 12).millisecondsSinceEpoch;
 

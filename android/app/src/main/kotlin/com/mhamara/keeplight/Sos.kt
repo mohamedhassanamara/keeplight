@@ -1,4 +1,4 @@
-package com.mhamara.intercept
+package com.mhamara.keeplight
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -15,7 +15,7 @@ import android.widget.RemoteViews
 import org.json.JSONObject
 
 private fun sosIntent(context: Context) =
-    Intent(Intent.ACTION_VIEW, Uri.parse("intercept://sos"), context, MainActivity::class.java)
+    Intent(Intent.ACTION_VIEW, Uri.parse("keeplight://sos"), context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
 private fun sosPending(context: Context): PendingIntent =

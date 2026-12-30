@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/core/draw.dart';
+import 'package:keeplight/core/draw.dart';
 
 /// Draws every app icon from one drawing.  flutter test tool/look/icon_test.dart
 /// Then: python3 tool/flatten.py (the App Store refuses an alpha channel).

@@ -50,7 +50,7 @@ Future<void> main() async {
   runApp(
     ChangeNotifierProvider.value(
       value: store,
-      child: InterceptApp(opensSos: await place == 'sos'),
+      child: KeeplightApp(opensSos: await place == 'sos'),
     ),
   );
   unawaited(

@@ -23,7 +23,7 @@ Future<bool> turnOnReminders(BuildContext context, AppStore store) async {
   if (context.mounted) {
     showToast(
       context,
-      tr('Notifications are off for Intercept in your phone’s settings.'),
+      tr('Notifications are off for Keeplight in your phone’s settings.'),
       action: p.canAskAgain ? null : tr('Open'),
       onAction: () => unawaited(openAppSettings()),
     );

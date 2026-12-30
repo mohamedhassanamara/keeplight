@@ -3,11 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/core/motion.dart';
-import 'package:intercept/domain/game.dart';
-import 'package:intercept/features/coast/coast.dart';
-import 'package:intercept/features/coast/returned.dart';
-import 'package:intercept/features/companion/gale.dart';
+import 'package:keeplight/core/motion.dart';
+import 'package:keeplight/domain/game.dart';
+import 'package:keeplight/features/coast/coast.dart';
+import 'package:keeplight/features/coast/returned.dart';
+import 'package:keeplight/features/companion/gale.dart';
 
 /// Paints the coast and its inhabitants to PNG files, to look at them.
 /// OUT=/folder flutter test tool/look/coast_test.dart

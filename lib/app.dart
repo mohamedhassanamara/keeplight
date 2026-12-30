@@ -42,15 +42,15 @@ import 'services/notifications.dart';
 import 'shell.dart';
 import 'store/app_store.dart';
 
-class InterceptApp extends StatefulWidget {
-  const InterceptApp({super.key, this.opensSos = false});
+class KeeplightApp extends StatefulWidget {
+  const KeeplightApp({super.key, this.opensSos = false});
   final bool opensSos;
 
   @override
-  State<InterceptApp> createState() => _InterceptAppState();
+  State<KeeplightApp> createState() => _KeeplightAppState();
 }
 
-class _InterceptAppState extends State<InterceptApp>
+class _KeeplightAppState extends State<KeeplightApp>
     with WidgetsBindingObserver {
   late final _router = _build(context.read<AppStore>());
 
@@ -207,7 +207,7 @@ class _InterceptAppState extends State<InterceptApp>
       _ => ThemeMode.system,
     };
     return MaterialApp.router(
-      title: 'Intercept',
+      title: 'Keeplight',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
       theme: buildTheme(Palette.day),

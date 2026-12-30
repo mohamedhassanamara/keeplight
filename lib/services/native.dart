@@ -7,7 +7,7 @@ import '../debug/demo.dart';
 /// What Flutter cannot do itself: ios/Runner/NativeBridge.swift and
 /// MainActivity.kt. Every call is safe where the other side is missing.
 abstract final class Native {
-  static const _channel = MethodChannel('intercept/native');
+  static const _channel = MethodChannel('keeplight/native');
 
   /// Where a widget, tile or shortcut wants to go. Asked once per launch.
   static Future<String?> launch() => _try('launch');

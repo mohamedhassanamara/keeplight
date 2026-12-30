@@ -16,13 +16,13 @@
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		7E3067B1CF1856AEA2B9C975 /* OpenSOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46685DD8D46A2DBD3450973A /* OpenSOS.swift */; };
-		91439BFC0185566C1ED2079A /* InterceptWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4D1FB3D936F050FC9DE55A /* InterceptWidgets.swift */; };
+		91439BFC0185566C1ED2079A /* KeeplightWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4D1FB3D936F050FC9DE55A /* KeeplightWidgets.swift */; };
 		9675511B3B58BBA4D40A808C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DA5FCDBB7DF150766056F9 /* Foundation.framework */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		D90140B1FD7ABA0AD7235E52 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E659DD5C46145DCC801593 /* NativeBridge.swift */; };
-		EA1B5952721DE96D7E68509E /* InterceptWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BD7935B0A0DAC4BBA4B62D73 /* InterceptWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EA1B5952721DE96D7E68509E /* KeeplightWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BD7935B0A0DAC4BBA4B62D73 /* KeeplightWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,7 +31,7 @@
 			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = CB8B10A23AB9BD039D3CF823;
-			remoteInfo = InterceptWidgets;
+			remoteInfo = KeeplightWidgets;
 		};
 		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -49,7 +49,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				EA1B5952721DE96D7E68509E /* InterceptWidgets.appex in Embed Foundation Extensions */,
+				EA1B5952721DE96D7E68509E /* KeeplightWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -69,7 +69,7 @@
 /* Begin PBXFileReference section */
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
-		1D4D1FB3D936F050FC9DE55A /* InterceptWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InterceptWidgets.swift; sourceTree = "<group>"; };
+		1D4D1FB3D936F050FC9DE55A /* KeeplightWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeeplightWidgets.swift; sourceTree = "<group>"; };
 		29638DDB67AB42CD6392353E /* Shortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shortcuts.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -91,8 +91,8 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A6DA5FCDBB7DF150766056F9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		BD7935B0A0DAC4BBA4B62D73 /* InterceptWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InterceptWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		D068884E97CC9DADF2DA6B03 /* InterceptWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = InterceptWidgets.entitlements; sourceTree = "<group>"; };
+		BD7935B0A0DAC4BBA4B62D73 /* KeeplightWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeeplightWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D068884E97CC9DADF2DA6B03 /* KeeplightWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = KeeplightWidgets.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -123,15 +123,15 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		2B659936B5F1ABB7017009EA /* InterceptWidgets */ = {
+		2B659936B5F1ABB7017009EA /* KeeplightWidgets */ = {
 			isa = PBXGroup;
 			children = (
-				1D4D1FB3D936F050FC9DE55A /* InterceptWidgets.swift */,
+				1D4D1FB3D936F050FC9DE55A /* KeeplightWidgets.swift */,
 				6A1445D3EEDE6E9192758794 /* Info.plist */,
-				D068884E97CC9DADF2DA6B03 /* InterceptWidgets.entitlements */,
+				D068884E97CC9DADF2DA6B03 /* KeeplightWidgets.entitlements */,
 			);
-			name = InterceptWidgets;
-			path = InterceptWidgets;
+			name = KeeplightWidgets;
+			path = KeeplightWidgets;
 			sourceTree = "<group>";
 		};
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
@@ -163,7 +163,7 @@
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				DF68E5C05F375F4E57AA3EC6 /* Shared */,
 				21EAD524E8B8CD2F0809B468 /* Frameworks */,
-				2B659936B5F1ABB7017009EA /* InterceptWidgets */,
+				2B659936B5F1ABB7017009EA /* KeeplightWidgets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -172,7 +172,7 @@
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
-				BD7935B0A0DAC4BBA4B62D73 /* InterceptWidgets.appex */,
+				BD7935B0A0DAC4BBA4B62D73 /* KeeplightWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -258,9 +258,9 @@
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
 		};
-		CB8B10A23AB9BD039D3CF823 /* InterceptWidgets */ = {
+		CB8B10A23AB9BD039D3CF823 /* KeeplightWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FDDA30B4CC7F8E446EC54420 /* Build configuration list for PBXNativeTarget "InterceptWidgets" */;
+			buildConfigurationList = FDDA30B4CC7F8E446EC54420 /* Build configuration list for PBXNativeTarget "KeeplightWidgets" */;
 			buildPhases = (
 				E03565641BC594ED54040832 /* Sources */,
 				4F494DB8FA40092A89D016AC /* Frameworks */,
@@ -270,9 +270,9 @@
 			);
 			dependencies = (
 			);
-			name = InterceptWidgets;
-			productName = InterceptWidgets;
-			productReference = BD7935B0A0DAC4BBA4B62D73 /* InterceptWidgets.appex */;
+			name = KeeplightWidgets;
+			productName = KeeplightWidgets;
+			productReference = BD7935B0A0DAC4BBA4B62D73 /* KeeplightWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -313,7 +313,7 @@
 			targets = (
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
-				CB8B10A23AB9BD039D3CF823 /* InterceptWidgets */,
+				CB8B10A23AB9BD039D3CF823 /* KeeplightWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -406,7 +406,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				91439BFC0185566C1ED2079A /* InterceptWidgets.swift in Sources */,
+				91439BFC0185566C1ED2079A /* KeeplightWidgets.swift in Sources */,
 				7E3067B1CF1856AEA2B9C975 /* OpenSOS.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -421,8 +421,8 @@
 		};
 		9D22FEBE57A24E8CF571791A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = InterceptWidgets;
-			target = CB8B10A23AB9BD039D3CF823 /* InterceptWidgets */;
+			name = KeeplightWidgets;
+			target = CB8B10A23AB9BD039D3CF823 /* KeeplightWidgets */;
 			targetProxy = 1B85625DB279BE87B31A5723 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -515,7 +515,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -531,7 +531,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -548,7 +548,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
@@ -563,7 +563,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
@@ -575,12 +575,12 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = InterceptWidgets/InterceptWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = KeeplightWidgets/KeeplightWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = QJ8YWCRWY5;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = InterceptWidgets/Info.plist;
+				INFOPLIST_FILE = KeeplightWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -588,7 +588,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -727,7 +727,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -751,7 +751,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -764,12 +764,12 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = InterceptWidgets/InterceptWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = KeeplightWidgets/KeeplightWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = QJ8YWCRWY5;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = InterceptWidgets/Info.plist;
+				INFOPLIST_FILE = KeeplightWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -777,7 +777,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -793,12 +793,12 @@
 			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = InterceptWidgets/InterceptWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = KeeplightWidgets/KeeplightWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = QJ8YWCRWY5;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = InterceptWidgets/Info.plist;
+				INFOPLIST_FILE = KeeplightWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -806,7 +806,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.intercept.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mhamara.keeplight.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -850,7 +850,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FDDA30B4CC7F8E446EC54420 /* Build configuration list for PBXNativeTarget "InterceptWidgets" */ = {
+		FDDA30B4CC7F8E446EC54420 /* Build configuration list for PBXNativeTarget "KeeplightWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8A97DDF8BF6E48B5B53DA0D4 /* Release */,

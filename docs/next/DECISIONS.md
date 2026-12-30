@@ -24,3 +24,4 @@
 22. **Emergency numbers** are listed only for regions where an official page was opened; everywhere else a directory link is offered. Details in `HEALTH_SOURCES.md`.
 23. **Notification permission** is asked only when reminders are switched on, never as a surprise.
 24. **The end of SOS** steps back from the lamp to show the whole shore. The optional questions come after the lantern has landed, so they do not cover it.
+25. **The name is Keeplight** (30 December 2026, Hassan's choice). The old version was never used for real, so the app ID, App Group, link scheme and package changed too: `com.mhamara.keeplight`. It installs next to an old Intercept, not over it. The project folder is `keeplight-app`.

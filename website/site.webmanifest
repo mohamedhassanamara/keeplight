@@ -1,6 +1,6 @@
 {
-  "name": "Intercept",
-  "short_name": "Intercept",
+  "name": "Keeplight",
+  "short_name": "Keeplight",
   "description": "Ride the craving. Keep the progress. A private, offline quit-smoking companion.",
   "start_url": "./",
   "scope": "./",

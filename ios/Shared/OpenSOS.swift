@@ -4,7 +4,7 @@ import Foundation
 /// Where a tapped widget, control, shortcut or link wants to go. Read once by
 /// the app, which may still be starting.
 enum Launch {
-  static let changed = Notification.Name("intercept.launch")
+  static let changed = Notification.Name("keeplight.launch")
   private(set) static var target: String?
 
   static func open(_ place: String) {

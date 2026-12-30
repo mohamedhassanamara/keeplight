@@ -16,7 +16,7 @@ List<Widget> healthNotes(BuildContext context) {
   return [
     p(
       tr(
-        'Intercept is self-help. It is not a medical treatment and has not been tested in a clinical study.',
+        'Keeplight is self-help. It is not a medical treatment and has not been tested in a clinical study.',
       ),
     ),
     p(
@@ -29,7 +29,7 @@ List<Widget> healthNotes(BuildContext context) {
         'Please speak to a doctor first if you are pregnant, have a heart or mental health condition, or take medicine regularly. Stopping smoking can change how some medicines work.',
       ),
     ),
-    p(tr('Intercept is made for adults.')),
+    p(tr('Keeplight is made for adults.')),
   ];
 }
 
@@ -56,7 +56,7 @@ class AboutPage extends StatelessWidget {
         ),
         p(
           tr(
-            'Your photos are not in the gallery, and the app never analyses them. If you back up your iPhone to iCloud or a computer, that backup includes Intercept, like your other apps.',
+            'Your photos are not in the gallery, and the app never analyses them. If you back up your iPhone to iCloud or a computer, that backup includes Keeplight, like your other apps.',
           ),
         ),
         Heading(tr('Where it comes from')),
@@ -77,7 +77,7 @@ class AboutPage extends StatelessWidget {
             icon: Ic.note,
             title: tr('Licences'),
             onTap: () =>
-                showLicensePage(context: context, applicationName: 'Intercept'),
+                showLicensePage(context: context, applicationName: 'Keeplight'),
           ),
         ]),
         const SizedBox(height: 20),

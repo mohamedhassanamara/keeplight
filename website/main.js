@@ -1,7 +1,7 @@
-/* Intercept landing site — small, dependency-free progressive enhancements. */
+/* Keeplight landing site — small, dependency-free progressive enhancements. */
 (function () {
   'use strict';
-  window.interceptReady = true;
+  window.keeplightReady = true;
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

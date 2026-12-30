@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/domain/forecast.dart';
-import 'package:intercept/domain/reminder_plan.dart';
-import 'package:intercept/domain/standing.dart';
-import 'package:intercept/domain/types.dart';
+import 'package:keeplight/domain/forecast.dart';
+import 'package:keeplight/domain/reminder_plan.dart';
+import 'package:keeplight/domain/standing.dart';
+import 'package:keeplight/domain/types.dart';
 
 final now = DateTime(2026, 6, 20, 11);
 

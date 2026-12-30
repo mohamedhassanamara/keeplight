@@ -201,7 +201,7 @@ class _CameraState extends State<_Camera> with WidgetsBindingObserver {
                       child: Empty(
                         title: _access == _Access.none
                             ? tr('No camera here')
-                            : tr('The camera is off for Intercept'),
+                            : tr('The camera is off for Keeplight'),
                         body: _access == _Access.none
                             ? tr(
                                 'The camera could not be started on this device.',

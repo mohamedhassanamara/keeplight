@@ -1,8 +1,8 @@
-# Intercept: keep the light on
+# Keeplight: keep the light on
 
 An offline quit-smoking app for iPhone and Android, built with Flutter. A craving is a storm coming in from the sea. The user keeps the lighthouse on until it passes, and the coast slowly comes back to life.
 
-> **Intercept is self-help. It is not a medical treatment and has not been tested in a clinical study.** Support from a doctor, pharmacist or stop-smoking service, including nicotine replacement or medicine, can help more than an app alone; using them never counts as a slip. People who are pregnant, have a heart or mental health condition, or take medicine regularly should speak to a doctor first. Made for adults.
+> **Keeplight is self-help. It is not a medical treatment and has not been tested in a clinical study.** Support from a doctor, pharmacist or stop-smoking service, including nicotine replacement or medicine, can help more than an app alone; using them never counts as a slip. People who are pregnant, have a heart or mental health condition, or take medicine regularly should speak to a doctor first. Made for adults.
 
 ## What it does
 
@@ -32,7 +32,7 @@ lib/
   content/    labels and the texts in assets/content/<language>/
   features/   one folder per part of the app; coast/ and companion/ are drawn in code
   debug/      demo profiles, debug builds only, with their own database
-ios/InterceptWidgets, ios/Shared    widgets, Control Center button, shortcut
+ios/KeeplightWidgets, ios/Shared    widgets, Control Center button, shortcut
 android/…/Sos.kt                    quick tile and widget
 tool/         scripts below
 ```

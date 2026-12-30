@@ -4,7 +4,7 @@
 # OPTIONS='"light":true' adds options, WAIT is seconds per screen.
 # The control file is emptied at the end, so the next start is a normal one.
 device=$1; out=$2; profile=$3; shift 3
-app=com.mhamara.intercept
+app=com.mhamara.keeplight
 mkdir -p "$out"
 file="$(xcrun simctl get_app_container "$device" $app data)/Documents/.demo.json"
 mkdir -p "$(dirname "$file")"

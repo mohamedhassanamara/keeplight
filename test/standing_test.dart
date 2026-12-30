@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/domain/milestones.dart';
-import 'package:intercept/domain/standing.dart';
-import 'package:intercept/domain/time.dart';
-import 'package:intercept/domain/types.dart';
+import 'package:keeplight/domain/milestones.dart';
+import 'package:keeplight/domain/standing.dart';
+import 'package:keeplight/domain/time.dart';
+import 'package:keeplight/domain/types.dart';
 
 int at(int day, [int hour = 0, int minute = 0]) =>
     DateTime(2026, 3, day, hour, minute).millisecondsSinceEpoch;

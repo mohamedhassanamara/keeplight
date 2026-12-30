@@ -2,7 +2,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 /// The real database. Demo profiles (debug only) point this at their own file.
-String dbName = 'intercept.db';
+String dbName = 'keeplight.db';
 
 /// Each entry moves the schema up by one version. Never edit a shipped entry;
 /// append a new one instead. sqflite runs one statement per call, so each

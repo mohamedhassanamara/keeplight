@@ -21,21 +21,21 @@ class BackupException implements Exception {
 /// one ordinary zip file. It is not encrypted, and the screen says so.
 abstract final class Backup {
   static const mediaFolders = ['selfies', 'voice', 'reasons'];
-  static const _manifest = 'intercept.json';
-  static const _database = 'intercept.db';
+  static const _manifest = 'keeplight.json';
+  static const _database = 'keeplight.db';
 
   static Future<File> export(DateTime now) async {
     final db = await getDb();
     // Everything recent sits in the write-ahead log until this.
     await db.rawQuery('PRAGMA wal_checkpoint(TRUNCATE)');
     final date = now.toIso8601String().substring(0, 10);
-    final path = p.join(Media.temp, 'Intercept $date.zip');
+    final path = p.join(Media.temp, 'Keeplight $date.zip');
     final zip = ZipFileEncoder()..create(path);
     zip.addArchiveFile(
       ArchiveFile.string(
         _manifest,
         jsonEncode({
-          'app': 'intercept',
+          'app': 'keeplight',
           'schema': migrations.length,
           'createdAt': now.millisecondsSinceEpoch,
         }),
@@ -80,7 +80,7 @@ abstract final class Backup {
       final info = jsonDecode(
         utf8.decode(manifest.readBytes()!),
       ) as Map<String, dynamic>;
-      if (info['app'] != 'intercept') {
+      if (info['app'] != 'keeplight') {
         throw const BackupException(BackupProblem.notABackup);
       }
       if ((info['schema'] as int) > migrations.length) {

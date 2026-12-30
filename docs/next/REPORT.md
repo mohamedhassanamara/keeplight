@@ -2,6 +2,8 @@
 
 30 December 2026, branch `feature/next-level`. Nothing was pushed or merged.
 
+The app was called **Intercept** until this work was done, and is now **Keeplight**. The "after" pictures show the same screens; a few still have the old name in a sentence.
+
 ## 1. Before and after
 
 | | Before | After |
@@ -67,7 +69,6 @@ In my own new version, found while checking it:
 
 **Not checked on any real phone:**
 
-- Your own data. The migration is tested with databases made from the old schemas, not with a copy of yours.
 - SOS within one second. The first frame came 0.4 to 0.9 seconds after the app's code started, in a slow debug build on a quiet Mac, and up to 1.7 seconds when the Mac was busy. System start time comes on top. A release build should be faster, but I did not measure one.
 - Smoothness in profile mode, battery use, and Low Power Mode.
 - Vibration, sound, silent switch, camera, microphone, Face ID, choosing a contact, calling.
@@ -78,22 +79,22 @@ In my own new version, found while checking it:
 
 ## 6. What needs your hands
 
-**Signing.** Open `ios/Runner.xcworkspace`. For the targets **Runner** and **InterceptWidgets**, check *Signing & Capabilities*: your team, and the App Group `group.com.mhamara.intercept` ticked. Xcode creates the group and the widget's profile. Without the group the app works, but the widgets show no numbers. For Android, a release needs your own signing key.
+**Signing.** Open `ios/Runner.xcworkspace`. For the targets **Runner** and **KeeplightWidgets**, check *Signing & Capabilities*: your team, and the App Group `group.com.mhamara.keeplight` ticked. Xcode creates the group and the widget's profile. Without the group the app works, but the widgets show no numbers. For Android, a release needs your own signing key.
 
 **Checklist on your iPhone**
 
-1. **Back up first.** The app you have now cannot export. Connect the iPhone to the Mac and make an encrypted backup in Finder. If you installed it with Xcode, also open *Window → Devices and Simulators*, choose Intercept, and *Download Container*.
-2. Note your quit date, number of slips and photos.
-3. **Do not delete the old app.** Run the new one over it, in Release mode, with the same bundle id.
-4. Open it. Compare quit date, slips, photos and voice note with your notes.
-5. Settings → Backup: save a backup file, and keep it outside the phone.
+1. Install Keeplight from Xcode in Release mode. It has a new app ID, so it appears next to the old Intercept.
+2. Delete the old Intercept if it is on the phone. It was never used for real.
+3. Go through the setup. Does it take less than two minutes?
+4. Record a note to yourself, write a reason and choose a contact.
+5. Settings → Backup: save a backup file, restore it, and check that everything is there.
 6. Close the app fully. Open it and tap *I have a craving*. Count: is help there within a second?
 7. Stay for three minutes. Do light, vibration, voice and breath feel like one thing?
 8. Switch the silent switch on and repeat: no app sounds, but vibration.
 9. Try every tool. Hold the light, and let go.
 10. End once with *Still strong*, once with *It passed*. Watch the lantern land.
 11. Add the Home Screen and Lock Screen widgets. Close the app and tap each one.
-12. Say "Open Intercept SOS" to Siri, and put the shortcut on the Action button.
+12. Say "Open Keeplight SOS" to Siri, and put the shortcut on the Action button.
 13. Take a photo at a place, turn on Face ID, and check that the photo is not in your gallery.
 14. Turn on reminders. Check that the next one arrives and says nothing about smoking.
 15. Turn on VoiceOver, then Reduce Motion, then the largest text, and go once through SOS.

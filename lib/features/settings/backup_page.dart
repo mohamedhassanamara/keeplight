@@ -65,7 +65,7 @@ class _BackupPageState extends State<BackupPage> {
         context,
         title: tr('Replace everything in the app?'),
         body: tr(
-          'What is in Intercept now is replaced by the backup. If you are not sure, save a backup of now first.',
+          'What is in Keeplight now is replaced by the backup. If you are not sure, save a backup of now first.',
         ),
         yes: tr('Replace it'),
       );
@@ -82,13 +82,13 @@ class _BackupPageState extends State<BackupPage> {
     } on BackupException catch (e) {
       said = switch (e.problem) {
         BackupProblem.notABackup => tr(
-          'That file is not an Intercept backup. Nothing was changed.',
+          'That file is not a Keeplight backup. Nothing was changed.',
         ),
         BackupProblem.damaged => tr(
           'That backup is damaged. Nothing was changed.',
         ),
         BackupProblem.newer => tr(
-          'That backup comes from a newer version of Intercept. Update the app first. Nothing was changed.',
+          'That backup comes from a newer version of Keeplight. Update the app first. Nothing was changed.',
         ),
       };
     } catch (_) {

@@ -5,7 +5,7 @@ import WidgetKit
 // Two widgets: "SOS" opens the three minutes with one tap, "Coast" shows how
 // far the light reaches. Neither mentions smoking: other people see phones.
 
-private let sosURL = URL(string: "intercept://sos")!
+private let sosURL = URL(string: "keeplight://sos")!
 
 /// Written by the app (lib/services/native.dart).
 struct Shown: Decodable {
@@ -16,7 +16,7 @@ struct Shown: Decodable {
   var clear: Double = 0
 
   static func load() -> Shown? {
-    guard let json = UserDefaults(suiteName: "group.com.mhamara.intercept")?.string(forKey: "widget") else { return nil }
+    guard let json = UserDefaults(suiteName: "group.com.mhamara.keeplight")?.string(forKey: "widget") else { return nil }
     return try? JSONDecoder().decode(Shown.self, from: Data(json.utf8))
   }
   static let sample = Shown(days: 24, lanterns: 31, quitAt: 0, clear: 0.6)
@@ -238,7 +238,7 @@ struct SOSControl: ControlWidget {
 }
 
 @main
-struct InterceptWidgets: WidgetBundle {
+struct KeeplightWidgets: WidgetBundle {
   var body: some Widget {
     SOSWidget()
     CoastWidget()

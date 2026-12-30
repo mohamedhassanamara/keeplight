@@ -40,9 +40,9 @@ Every page below was opened on 30 December 2026 and the claim was read on the pa
 
 Not used: life expectancy figures (the brief excludes them) and anything from memory.
 
-Breathing: Balban et al., 2023, Cell Reports Medicine, was already cited by the app. Intercept says only that slow breathing can help you feel calmer (NHS-3: "This can help you relax and make cravings feel easier to handle").
+Breathing: Balban et al., 2023, Cell Reports Medicine, was already cited by the app. Keeplight says only that slow breathing can help you feel calmer (NHS-3: "This can help you relax and make cravings feel easier to handle").
 
-"Notice it" is inspired by Acceptance and Commitment Therapy, tested in a stop-smoking app trial: Bricker et al., JAMA Internal Medicine, 2020, doi 10.1001/jamainternmed.2020.4055 (reference given in the brief, not opened). The exercises are our own. Intercept itself has not been tested and does not claim to be clinically proven.
+"Notice it" is inspired by Acceptance and Commitment Therapy, tested in a stop-smoking app trial: Bricker et al., JAMA Internal Medicine, 2020, doi 10.1001/jamainternmed.2020.4055 (reference given in the brief, not opened). The exercises are our own. Keeplight itself has not been tested and does not claim to be clinically proven.
 
 ## Emergency and crisis numbers (checked 30 December 2026)
 

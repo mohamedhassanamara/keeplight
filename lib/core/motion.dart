@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'feel.dart';
 
-/// How Intercept moves. The rules are in docs/next/DESIGN.md.
+/// How Keeplight moves. The rules are in docs/next/DESIGN.md.
 abstract final class Motion {
   static const quick = Duration(milliseconds: 160);
   static const base = Duration(milliseconds: 340);

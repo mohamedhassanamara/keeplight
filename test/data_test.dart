@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intercept/db/database.dart' as database;
-import 'package:intercept/db/repository.dart' as repo;
-import 'package:intercept/domain/types.dart';
-import 'package:intercept/services/backup.dart';
-import 'package:intercept/services/media.dart';
+import 'package:keeplight/db/database.dart' as database;
+import 'package:keeplight/db/repository.dart' as repo;
+import 'package:keeplight/domain/types.dart';
+import 'package:keeplight/services/backup.dart';
+import 'package:keeplight/services/media.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -15,7 +15,7 @@ void main() {
   setUp(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    root = Directory.systemTemp.createTempSync('intercept');
+    root = Directory.systemTemp.createTempSync('keeplight');
     await databaseFactory.setDatabasesPath(p.join(root.path, 'db'));
     Directory(p.join(root.path, 'db')).createSync();
     Directory(p.join(root.path, 'tmp')).createSync();
@@ -139,7 +139,7 @@ void main() {
     await oldApp();
     await repo.savePref('contact', 'Sam');
     final zip = await Backup.export(DateTime(2026, 5, 6));
-    expect(p.basename(zip.path), 'Intercept 2026-05-06.zip');
+    expect(p.basename(zip.path), 'Keeplight 2026-05-06.zip');
 
     await repo.resetAllData();
     Media.deleteDocumentFolder('voice');

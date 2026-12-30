@@ -1,6 +1,6 @@
-# Intercept website
+# Keeplight website
 
-Static landing page for the Intercept app. Plain HTML/CSS/JS: no build step, no dependencies,
+Static landing page for the Keeplight app. Plain HTML/CSS/JS: no build step, no dependencies,
 and no third-party requests (no CDNs, web fonts or analytics), in keeping with the app's privacy promise.
 
 ```

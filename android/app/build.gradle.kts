@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mhamara.intercept"
+    namespace = "com.mhamara.keeplight"
     // flutter_local_notifications 23 requires compileSdk 37.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
@@ -18,7 +18,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.mhamara.intercept"
+        applicationId = "com.mhamara.keeplight"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

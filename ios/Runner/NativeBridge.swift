@@ -4,7 +4,7 @@ import Flutter
 import UIKit
 import WidgetKit
 
-/// The few things Flutter cannot do, on the channel `intercept/native`:
+/// The few things Flutter cannot do, on the channel `keeplight/native`:
 ///
 ///   lowPower           → Bool
 ///   swell{ms,from,to}  → Bool, a haptic that rises or falls like a breath
@@ -14,7 +14,7 @@ import WidgetKit
 ///   widget{json}       → stores what the widgets show and redraws them
 ///   open               ← a widget was tapped while the app is running
 final class NativeBridge: NSObject, CNContactPickerDelegate {
-  static let group = "group.com.mhamara.intercept"
+  static let group = "group.com.mhamara.keeplight"
   static let widgetKey = "widget"
 
   private let channel: FlutterMethodChannel
@@ -23,7 +23,7 @@ final class NativeBridge: NSObject, CNContactPickerDelegate {
   private var contact: FlutterResult?
 
   init(messenger: FlutterBinaryMessenger) {
-    channel = FlutterMethodChannel(name: "intercept/native", binaryMessenger: messenger)
+    channel = FlutterMethodChannel(name: "keeplight/native", binaryMessenger: messenger)
     super.init()
     channel.setMethodCallHandler { [weak self] call, result in self?.handle(call, result) }
     NotificationCenter.default.addObserver(forName: Launch.changed, object: nil, queue: .main) { [weak self] _ in

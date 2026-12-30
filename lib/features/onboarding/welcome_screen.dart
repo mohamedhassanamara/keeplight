@@ -215,7 +215,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                   const SizedBox(height: 10),
                                   Text(
                                     tr(
-                                      'A craving is a storm from the sea. It rises, it peaks, and it goes. Intercept keeps watch with you while you stop smoking.',
+                                      'A craving is a storm from the sea. It rises, it peaks, and it goes. Keeplight keeps watch with you while you stop smoking.',
                                     ),
                                     style: Type.body.copyWith(fontSize: 17),
                                   ),

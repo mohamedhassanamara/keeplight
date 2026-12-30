@@ -343,7 +343,7 @@ class _RecorderState extends State<Recorder> {
                 if (_ask != _Ask.none) ...[
                   Note(
                     tr(
-                      'Intercept can’t use the microphone. It is only needed for this, and recordings stay on this phone.',
+                      'Keeplight can’t use the microphone. It is only needed for this, and recordings stay on this phone.',
                     ),
                     icon: Ic.voice,
                   ),

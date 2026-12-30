@@ -14,7 +14,7 @@ enum Sfx { tap, lantern, storm, place, rank, coin, done, soft }
 /// Sound uses the "ambient" session: it follows the silent switch and mixes
 /// with the user's music. Everything the voice says is also on screen.
 abstract final class Feel {
-  static const _native = MethodChannel('intercept/native');
+  static const _native = MethodChannel('keeplight/native');
 
   static bool haptics = true;
   static bool sounds = true;

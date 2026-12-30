@@ -14,9 +14,9 @@ class SceneDelegate: FlutterSceneDelegate {
     super.scene(scene, openURLContexts: URLContexts)
   }
 
-  /// intercept://sos
+  /// keeplight://sos
   private func open(_ contexts: Set<UIOpenURLContext>) {
-    guard let url = contexts.first(where: { $0.url.scheme == "intercept" })?.url, url.host == "sos" else { return }
+    guard let url = contexts.first(where: { $0.url.scheme == "keeplight" })?.url, url.host == "sos" else { return }
     Launch.open("sos")
   }
 }
