@@ -1,195 +1,265 @@
-import 'dart:ui' as ui;
+import 'dart:async';
 
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import 'core/feel.dart';
+import 'core/l10n.dart';
+import 'core/motion.dart';
+import 'core/theme.dart';
+import 'debug/demo.dart';
+import 'features/journey/journey_page.dart';
+import 'features/journey/milestone_page.dart';
+import 'features/journey/money_page.dart';
+import 'features/journey/photos.dart';
+import 'features/keeper/collection_page.dart';
+import 'features/keeper/keeper_page.dart';
+import 'features/keeper/shop_page.dart';
+import 'features/moments/moment_screen.dart';
+import 'features/onboarding/welcome_screen.dart';
+import 'features/patterns/history_page.dart';
+import 'features/patterns/patterns_page.dart';
+import 'features/patterns/week_page.dart';
+import 'features/plan/plan_edit_page.dart';
+import 'features/plan/plan_page.dart';
+import 'features/plan/reasons_page.dart';
+import 'features/settings/about_page.dart';
+import 'features/settings/backup_page.dart';
+import 'features/settings/care_page.dart';
+import 'features/settings/reminders_page.dart';
+import 'features/settings/settings_page.dart';
+import 'features/slip/new_date_page.dart';
+import 'features/slip/slip_page.dart';
 import 'features/sos/sos_screen.dart';
-import 'screens/about_screen.dart';
-import 'screens/insights_screen.dart';
-import 'screens/log_screen.dart';
-import 'screens/milestones_screen.dart';
-import 'screens/onboarding_screen.dart';
-import 'screens/selfie_screen.dart';
-import 'screens/settings_screen.dart';
-import 'screens/slip_screen.dart';
-import 'screens/today_screen.dart';
-import 'services/haptics.dart';
+import 'features/today/checkin_page.dart';
+import 'features/today/lessons_page.dart';
+import 'features/today/today_page.dart';
+import 'services/native.dart';
+import 'services/notifications.dart';
+import 'shell.dart';
 import 'store/app_store.dart';
-import 'theme/theme.dart';
-import 'widgets/motion.dart';
 
-/// Routes that exist only before onboarding, and routes reachable either way.
-const _onboardingOnly = {'/onboarding'};
-const _alwaysAllowed = {'/about'};
-
-GoRouter buildRouter(AppStore store, {String initialLocation = '/'}) => GoRouter(
-  initialLocation: initialLocation,
-  // Re-run `redirect` whenever the store changes: when `onboarded` flips,
-  // the router moves the user with no manual navigation call.
-  refreshListenable: store,
-  redirect: (context, state) {
-    final path = state.matchedLocation;
-    if (_alwaysAllowed.contains(path)) return null;
-    if (!store.onboarded) {
-      return _onboardingOnly.contains(path) ? null : '/onboarding';
-    }
-    if (_onboardingOnly.contains(path)) return '/';
-    return null;
-  },
-  routes: [
-    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
-    GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
-    GoRoute(
-      path: '/sos',
-      pageBuilder: (_, state) => CustomTransitionPage(
-        key: state.pageKey,
-        fullscreenDialog: true,
-        child: const SosScreen(),
-        transitionsBuilder: (_, animation, _, child) =>
-            FadeTransition(opacity: animation, child: child),
-      ),
-    ),
-    GoRoute(
-      path: '/slip',
-      pageBuilder: (_, state) => MaterialPage(
-        key: state.pageKey,
-        fullscreenDialog: true,
-        child: const SlipScreen(),
-      ),
-    ),
-    GoRoute(
-      path: '/selfie/:milestoneId',
-      pageBuilder: (_, state) => MaterialPage(
-        key: state.pageKey,
-        fullscreenDialog: true,
-        child: SelfieScreen(milestoneId: state.pathParameters['milestoneId']!),
-      ),
-    ),
-    StatefulShellRoute.indexedStack(
-      builder: (_, _, shell) => TabsShell(shell: shell),
-      branches: [
-        StatefulShellBranch(
-          routes: [GoRoute(path: '/', builder: (_, _) => const TodayScreen())],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/milestones',
-              builder: (_, _) => const MilestonesScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [GoRoute(path: '/log', builder: (_, _) => const LogScreen())],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/insights',
-              builder: (_, _) => const InsightsScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (_, _) => const SettingsScreen(),
-            ),
-          ],
-        ),
-      ],
-    ),
-  ],
-);
-
-class TabsShell extends StatelessWidget {
-  const TabsShell({super.key, required this.shell});
-  final StatefulNavigationShell shell;
-
-  static const _tabs = [
-    (
-      label: 'Today',
-      icon: Icons.monitor_heart_outlined,
-      active: Icons.monitor_heart,
-    ),
-    (
-      label: 'Milestones',
-      icon: Icons.emoji_events_outlined,
-      active: Icons.emoji_events,
-    ),
-    (label: 'Log', icon: Icons.edit_note_outlined, active: Icons.edit_note),
-    (
-      label: 'Insights',
-      icon: Icons.insert_chart_outlined,
-      active: Icons.insert_chart,
-    ),
-    (label: 'Settings', icon: Icons.settings_outlined, active: Icons.settings),
-  ];
+class InterceptApp extends StatefulWidget {
+  const InterceptApp({super.key, this.opensSos = false});
+  final bool opensSos;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    extendBody: true,
-    backgroundColor: Colors.transparent,
-    body: AmbientBackground(child: shell),
-    bottomNavigationBar: ClipRect(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppColors.surface.withValues(alpha: 0.72),
-            border: Border(
-              top: BorderSide(color: AppColors.border.withValues(alpha: 0.6)),
-            ),
-          ),
-          child: NavigationBar(
-            backgroundColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            height: 68,
-            indicatorColor: AppColors.primaryDim,
-            animationDuration: const Duration(milliseconds: 450),
-            labelTextStyle: WidgetStateProperty.resolveWith(
-              (s) => TextStyle(
-                fontSize: 12,
-                fontWeight: s.contains(WidgetState.selected)
-                    ? FontWeight.w700
-                    : FontWeight.w500,
-                color: s.contains(WidgetState.selected)
-                    ? AppColors.text
-                    : AppColors.textMuted,
-              ),
-            ),
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: (i) {
-              if (i != shell.currentIndex) Haptics.tap();
-              shell.goBranch(i, initialLocation: i == shell.currentIndex);
-            },
-            destinations: [
-              for (final t in _tabs)
-                NavigationDestination(
-                  icon: Icon(t.icon, color: AppColors.textMuted),
-                  selectedIcon: Icon(t.active, color: AppColors.primary),
-                  label: t.label,
-                ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
+  State<InterceptApp> createState() => _InterceptAppState();
 }
 
-class InterceptApp extends StatelessWidget {
-  const InterceptApp({super.key, required this.router});
-  final GoRouter router;
+class _InterceptAppState extends State<InterceptApp>
+    with WidgetsBindingObserver {
+  late final _router = _build(context.read<AppStore>());
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
-    title: 'Intercept',
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(),
-    themeMode: ThemeMode.dark,
-    routerConfig: router,
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    Notifications.onTap = _go;
+    Native.onOpen((place) => _go('/$place'));
+    Demo.follow(_router.go);
+    unawaited(Feel.prepare());
+  }
+
+  /// From outside: a widget, a shortcut or a reminder.
+  void _go(String route) {
+    final here = _router.routerDelegate.currentConfiguration.uri.path;
+    if (here == route || here == '/sos') return;
+    unawaited(_router.push(route));
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    unawaited(Feel.refreshPower());
+    unawaited(context.read<AppStore>().refresh());
+  }
+
+  GoRouter _build(AppStore store) => GoRouter(
+    initialLocation: widget.opensSos ? '/sos' : Demo.route ?? '/',
+    refreshListenable: store.gate,
+    redirect: (context, state) {
+      final path = state.uri.path;
+      if (path == '/sos') return null; // never waits for anything
+      if (!store.ready) return path == '/start' ? null : '/start';
+      if (!store.onboarded) {
+        const open = {'/welcome', '/care', '/slip', '/settings/backup'};
+        return open.contains(path) ? null : '/welcome';
+      }
+      if (path == '/start') return Demo.route ?? '/';
+      return path == '/welcome' && !Demo.active ? '/' : null;
+    },
+    routes: [
+      StatefulShellRoute(
+        builder: (_, _, shell) => shell,
+        navigatorContainerBuilder: (_, shell, children) =>
+            Shell(shell: shell, children: children),
+        branches: [
+          for (final (path, page) in const [
+            ('/', TodayPage()),
+            ('/journey', JourneyPage()),
+            ('/patterns', PatternsPage()),
+            ('/keeper', KeeperPage()),
+          ])
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: path,
+                  pageBuilder: (_, _) => NoTransitionPage(child: page),
+                ),
+              ],
+            ),
+        ],
+      ),
+      GoRoute(path: '/start', pageBuilder: _fade(const StartScreen())),
+      GoRoute(path: '/welcome', pageBuilder: _fade(const WelcomeScreen())),
+      GoRoute(
+        path: '/sos',
+        pageBuilder: (_, s) => CustomTransitionPage(
+          key: s.pageKey,
+          transitionDuration: const Duration(milliseconds: 620),
+          reverseTransitionDuration: const Duration(milliseconds: 420),
+          child: SosScreen(practice: s.uri.queryParameters['practice'] == '1'),
+          transitionsBuilder: (_, a, _, child) =>
+              LightReveal(animation: a, child: child),
+        ),
+      ),
+      GoRoute(
+        path: '/moment',
+        pageBuilder: (_, s) => CustomTransitionPage(
+          key: s.pageKey,
+          transitionDuration: Motion.slow,
+          child: MomentScreen(
+            moment: s.extra is Moment ? s.extra! as Moment : demoMoment(),
+          ),
+          transitionsBuilder: (_, a, _, child) =>
+              FadeTransition(opacity: a, child: child),
+        ),
+      ),
+      _page(
+        '/slip',
+        (s) => SlipPage(
+          eventId: int.tryParse(s.uri.queryParameters['id'] ?? ''),
+          fromSos: s.uri.queryParameters['sos'] == '1',
+        ),
+      ),
+      _page('/newdate', (_) => const NewDatePage()),
+      _page('/checkin', (_) => const CheckInPage()),
+      _page('/lessons', (_) => const LessonsPage()),
+      _page('/lesson/:id', (s) => LessonPage(id: s.pathParameters['id']!)),
+      _page('/plan', (_) => const PlanPage()),
+      _page('/plan/reasons', (_) => const ReasonsPage()),
+      _page('/plan/voice', (_) => const VoiceNotePage()),
+      _page(
+        '/plan/edit',
+        (s) => PlanEditPage(
+          id: int.tryParse(s.uri.queryParameters['id'] ?? ''),
+          trigger: s.uri.queryParameters['trigger'],
+        ),
+      ),
+      _page('/money', (_) => const MoneyPage()),
+      _page(
+        '/milestone/:id',
+        (s) => MilestonePage(id: s.pathParameters['id']!),
+      ),
+      _page('/photo/:id', (s) => PhotoPage(id: s.pathParameters['id']!)),
+      _page('/compare', (_) => const ComparePage()),
+      _page('/history', (_) => const HistoryPage()),
+      _page('/week', (_) => const WeekPage()),
+      _page('/collection', (_) => const CollectionPage()),
+      _page('/shop', (_) => const ShopPage()),
+      _page('/settings', (_) => const SettingsPage()),
+      _page('/settings/reminders', (_) => const RemindersPage()),
+      _page('/settings/backup', (_) => const BackupPage()),
+      _page('/settings/about', (_) => const AboutPage()),
+      _page('/care', (_) => const CarePage()),
+    ],
   );
+
+  static GoRoute _page(String path, Widget Function(GoRouterState) build) =>
+      GoRoute(path: path, builder: (_, s) => build(s));
+
+  static GoRouterPageBuilder _fade(Widget child) =>
+      (_, s) => CustomTransitionPage(
+        key: s.pageKey,
+        transitionDuration: Motion.slow,
+        child: child,
+        transitionsBuilder: (_, a, _, child) =>
+            FadeTransition(opacity: a, child: child),
+      );
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mode = switch (Demo.option('light') ??
+        context.select<AppStore, String?>((s) => s.pref('theme'))) {
+      true || 'light' => ThemeMode.light,
+      false || 'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+    return MaterialApp.router(
+      title: 'Intercept',
+      debugShowCheckedModeBanner: false,
+      routerConfig: _router,
+      theme: buildTheme(Palette.day),
+      darkTheme: buildTheme(Palette.night),
+      themeMode: mode,
+      themeAnimationDuration: Motion.slow,
+      locale: L10n.locale,
+      supportedLocales: [L10n.locale],
+      localizationsDelegates: const [
+        DefaultMaterialLocalizations.delegate,
+        DefaultWidgetsLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      builder: (context, child) {
+        final dark = context.c.dark;
+        final scale = Demo.option('text') as num?;
+        Widget page = AnnotatedRegion<SystemUiOverlayStyle>(
+          value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+              .copyWith(
+                statusBarColor: Colors.transparent,
+                systemNavigationBarColor: context.c.ground,
+              ),
+          child: Directionality(
+            textDirection: Demo.option('rtl') == true
+                ? TextDirection.rtl
+                : L10n.direction,
+            child: Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (e) => LastTouch.at = e.position,
+              child: DefaultTextStyle(
+                style: Type.body.copyWith(
+                  color: context.c.text,
+                  fontFamily: Type.family,
+                ),
+                child: child!,
+              ),
+            ),
+          ),
+        );
+        if (scale != null || Demo.option('still') == true) {
+          page = MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: scale == null
+                  ? null
+                  : TextScaler.linear(scale.toDouble()),
+              disableAnimations: Demo.option('still') == true,
+            ),
+            child: page,
+          );
+        }
+        return page;
+      },
+    );
+  }
 }

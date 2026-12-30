@@ -1,0 +1,14 @@
+{
+"m20":{"when":"20 minutes","title":"The pulse slows","body":"Your heart rate and blood pressure drop, and your pulse starts to return to normal.","place":"The first step","source":"WHO-1"},
+"h8":{"when":"8 hours","title":"More oxygen","body":"The carbon monoxide in your blood has fallen by about half, and your oxygen level is recovering.","place":"Low tide","source":"NHS-1"},
+"h48":{"when":"48 hours","title":"Taste and smell","body":"The carbon monoxide is down to the level of a non-smoker. The lungs start to clear out mucus, and taste and smell improve.","place":"The herb garden","source":"NHS-1"},
+"h72":{"when":"72 hours","title":"Easier breath","body":"The tubes in the lungs begin to relax, so breathing can feel easier. Energy goes up.","place":"The open gate","source":"NHS-1"},
+"w2":{"when":"2 weeks","title":"Better circulation","body":"Somewhere between 2 and 12 weeks, blood reaches the heart and muscles better and the lungs work better.","place":"The stairs","source":"WHO-1"},
+"mo1":{"when":"1 month","title":"Less coughing","body":"Between 1 and 9 months, coughing and shortness of breath become less.","place":"The quiet harbour","source":"WHO-1"},
+"w12":{"when":"12 weeks","title":"The hill gets shorter","body":"By now circulation and lung function have usually improved. Walking and running can feel easier.","place":"The lookout","source":"NHS-1"},
+"mo9":{"when":"9 months","title":"Room to breathe","body":"Coughing, wheezing and breathing problems improve as the lungs work up to 10% better.","place":"The sail loft","source":"NHS-1"},
+"y1":{"when":"1 year","title":"Half the risk","body":"The added risk of coronary heart disease is about half that of someone who smokes.","place":"The lit bridge","source":"WHO-1"},
+"y5":{"when":"5 years","title":"A calmer map","body":"5 to 15 years after stopping, the risk of a stroke falls to that of a non-smoker.","place":"The old map room","source":"WHO-1"},
+"y10":{"when":"10 years","title":"Clear water","body":"The risk of lung cancer falls to about half that of someone who smokes.","place":"The deep bay","source":"WHO-1"},
+"y15":{"when":"15 years","title":"The far light","body":"The risk of coronary heart disease is that of a non-smoker.","place":"The second lighthouse","source":"WHO-1"}
+}

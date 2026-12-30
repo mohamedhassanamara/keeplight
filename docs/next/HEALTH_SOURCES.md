@@ -43,3 +43,18 @@ Not used: life expectancy figures (the brief excludes them) and anything from me
 Breathing: Balban et al., 2023, Cell Reports Medicine, was already cited by the app. Intercept says only that slow breathing can help you feel calmer (NHS-3: "This can help you relax and make cravings feel easier to handle").
 
 "Notice it" is inspired by Acceptance and Commitment Therapy, tested in a stop-smoking app trial: Bricker et al., JAMA Internal Medicine, 2020, doi 10.1001/jamainternmed.2020.4055 (reference given in the brief, not opened). The exercises are our own. Intercept itself has not been tested and does not claim to be clinically proven.
+
+## Emergency and crisis numbers (checked 30 December 2026)
+
+| Region | Numbers in the app | Page opened |
+|---|---|---|
+| EU countries | 112 | <https://digital-strategy.ec.europa.eu/en/policies/112> |
+| France | 112, 15 | <https://www.service-public.gouv.fr/particuliers/vosdroits/F33954> |
+| France | 3114 | <https://3114.fr/> |
+| United Kingdom | 999, 111, 116 123 | <https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/> |
+| United States | 988 | <https://988lifeline.org/> |
+| United States | 911 | **Not confirmed on a page**: 911.gov refused the request. Kept because leaving out the emergency number would be worse. |
+| Canada | 9-1-1, 988 | <https://988.ca/> |
+| Australia | 000, 13 11 14 | <https://www.lifeline.org.au/> |
+| Tunisia | 190, 197 | <https://www.gov.uk/foreign-travel-advice/tunisia/getting-help> |
+| Everywhere else | link to a directory by country | <https://findahelpline.com/> |

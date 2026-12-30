@@ -3,11 +3,16 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../content/content.dart';
+import '../content/labels.dart';
+import '../domain/game.dart';
 import '../db/database.dart' as database;
 import '../db/repository.dart' as repo;
 import '../domain/time.dart';
@@ -53,9 +58,11 @@ abstract final class Demo {
     }
   }
 
-  static DemoProfile? get _profile => DemoProfile.values
-      .where((d) => d.id == _order['profile'])
-      .firstOrNull;
+  static DemoProfile? get _profile =>
+      DemoProfile.values.where((d) => d.id == _order['profile']).firstOrNull;
+
+  /// A made-up user is shown.
+  static bool get active => _profile != null;
 
   /// The route to open first.
   static String? get route => _order['route'] as String?;
@@ -74,19 +81,19 @@ abstract final class Demo {
     });
   }
 
-  /// Points storage at the right place and, for a demo, fills it afresh.
-  static Future<void> prepare() async {
-    await _read();
+  /// Reads the control file, before the first frame.
+  static Future<void> start() => _read();
+
+  /// For a demo: points storage at its own place and fills it afresh.
+  static Future<bool> prepare() async {
     final profile = _profile;
-    if (!kDebugMode || profile == null) {
-      await Media.init();
-      return;
-    }
+    if (!kDebugMode || profile == null) return false;
     Notifications.muted = true;
     database.dbName = 'demo_${profile.id}.db';
     await Media.init(subfolder: 'demo_${profile.id}');
     await deleteDatabase(p.join(await getDatabasesPath(), database.dbName));
     await _seed(profile);
+    return true;
   }
 
   static Future<void> _seed(DemoProfile profile) async {
@@ -103,10 +110,13 @@ abstract final class Demo {
         packPrice: 11.5,
         currency: 'EUR',
         quitAt: quit.millisecondsSinceEpoch,
-        onboarded: true,
+        onboarded: _order['fresh'] != true,
         remindersEnabled: true,
       ),
     );
+    await repo.saveQuit(QuitSpan(start: quit.millisecondsSinceEpoch));
+    await repo.savePref('v3', '1');
+    await _people(profile, quit, nowMs);
     if (profile == DemoProfile.before) return;
 
     final random = math.Random(profile.days + 7);
@@ -139,13 +149,25 @@ abstract final class Demo {
               7 || 8 => Trigger.coffee,
               10 || 16 => Trigger.workBreak,
               13 || 14 => Trigger.afterMeal,
-              19 || 20 =>
-                random.nextBool() ? Trigger.afterMeal : Trigger.stress,
+              19 ||
+              20 => random.nextBool() ? Trigger.afterMeal : Trigger.stress,
               _ => random.nextBool() ? Trigger.alcohol : Trigger.boredom,
             },
             source: random.nextDouble() < .6
                 ? EventSource.sos
                 : EventSource.manual,
+            // Some are left unrated, as real people do.
+            intensity: random.nextDouble() < .75
+                ? (4.6 - 2.2 * age + random.nextDouble()).round().clamp(1, 5)
+                : null,
+            place: random.nextDouble() < .7
+                ? switch (hour) {
+                    10 || 13 || 14 || 16 => Place.work,
+                    21 || 22 => random.nextBool() ? Place.friends : Place.home,
+                    _ => Place.home,
+                  }
+                : null,
+            outcome: random.nextDouble() < .7 ? Outcome.passed : Outcome.weaker,
           ),
         );
       }
@@ -176,5 +198,126 @@ abstract final class Demo {
     await repo.insertEvents(events);
     await repo.addWishItem('Running shoes', 120);
     await repo.addWishItem('Weekend in Lisbon', 480);
+    await repo.insertToolUses([
+      for (final (i, e)
+          in events.where((e) => e.source == EventSource.sos).indexed)
+        ToolUse(
+          tool: SosTool.values[const [0, 2, 0, 1, 3, 0, 5][i % 7]],
+          at: e.at,
+          seconds: 90 + random.nextInt(90),
+          outcome: i % 7 == 2 || i % 9 == 4 ? Outcome.strong : Outcome.passed,
+        ),
+    ]);
+    int at(int day, int hour) => DateTime(
+      quit.year,
+      quit.month,
+      quit.day + day,
+      hour,
+      12,
+    ).millisecondsSinceEpoch;
+    // Lessons, their actions and check-ins, most days but not all.
+    for (final (i, l) in Content.lessons.indexed) {
+      final t = at(i + i ~/ 6, 9);
+      if (t >= nowMs - 14 * hourMs) break;
+      await repo.insertEarned('lesson', l.id, t);
+      await _pay(XpSource.lesson, l.id, t);
+      if (i % 3 != 2) {
+        await repo.insertEarned('action', l.id, t);
+        await _pay(XpSource.action, l.id, t);
+      }
+    }
+    for (var d = 0; d < profile.days; d++) {
+      if (random.nextDouble() > .7) continue;
+      final t = at(d, 20);
+      await repo.insertCheckIn(
+        CheckIn(
+          at: t,
+          mood: 2 + random.nextInt(3) + (d > 20 ? 1 : 0),
+          urge: math.max(0, 3 - d ~/ 12 - random.nextInt(2)),
+        ),
+      );
+      await _pay(XpSource.checkIn, 'd$d', t);
+    }
+    final perDay = <int, int>{};
+    for (final e in events) {
+      final day = startOfLocalDay(e.at);
+      if ((perDay[day] ?? 0) >= 3) continue;
+      perDay[day] = (perDay[day] ?? 0) + 1;
+      await _pay(
+        e.isSlip ? XpSource.slip : XpSource.craving,
+        'demo${e.at}',
+        e.at,
+      );
+    }
+  }
+
+  static Future<void> _pay(XpSource s, String ref, int at) => repo.insertLedger(
+    LedgerEntry(
+      at: at,
+      source: s.name,
+      ref: ref,
+      xp: s.xp,
+      coins: coinsFor(s.xp),
+    ),
+  );
+
+  /// Reasons, plans, a contact and drawn stand-ins for photos.
+  static Future<void> _people(DemoProfile p, DateTime quit, int now) async {
+    if (p == DemoProfile.before) return;
+    for (final (i, words) in const [
+      'Lina asking me to come and play, and me saying yes.',
+      'The fourth floor without stopping.',
+    ].indexed) {
+      await repo.insertReason(
+        Reason(kind: ReasonKind.text, body: words, createdAt: now - i),
+      );
+    }
+    for (final (t, then) in const [
+      (Trigger.coffee, 'drink it standing at the window'),
+      (Trigger.afterMeal, 'get up and brush my teeth'),
+    ]) {
+      await repo.savePlan(
+        IfThenPlan(
+          trigger: t,
+          ifText: t.ifText,
+          thenText: then,
+          updatedAt: quit.millisecondsSinceEpoch,
+        ),
+      );
+    }
+    await repo.savePref('contact.name', 'Sami');
+    await repo.savePref('contact.phone', '+33 6 00 00 00 00');
+    if (p.days < 30) return;
+    for (final (i, m) in ['m20', 'mo1'].indexed) {
+      final path = 'selfies/demo-$m.png';
+      final file = Media.resolve(path)..parent.createSync(recursive: true);
+      file.writeAsBytesSync(await _drawnFace(i));
+      await repo.upsertSelfie(
+        MilestoneSelfie(
+          milestoneId: m,
+          path: path,
+          takenAt: quit.millisecondsSinceEpoch + i * 30 * dayMs + hourMs,
+        ),
+      );
+    }
+  }
+
+  static Future<Uint8List> _drawnFace(int i) async {
+    final r = ui.PictureRecorder();
+    final c = ui.Canvas(r);
+    ui.Paint fill(int v) => ui.Paint()..color = ui.Color(v);
+    c
+      ..drawRect(
+        const ui.Rect.fromLTWH(0, 0, 600, 800),
+        fill(i == 0 ? 0xFF6F8794 : 0xFFE3B98A),
+      )
+      ..drawOval(const ui.Rect.fromLTWH(90, 620, 420, 400), fill(0xFF3C6E78))
+      ..drawOval(const ui.Rect.fromLTWH(150, 160, 300, 400), fill(0xFFC98F6B))
+      ..drawOval(const ui.Rect.fromLTWH(140, 120, 320, 180), fill(0xFF3A2A22))
+      ..drawCircle(const ui.Offset(240, 360), 14, fill(0xFF2A1E18))
+      ..drawCircle(const ui.Offset(360, 360), 14, fill(0xFF2A1E18));
+    final image = await r.endRecording().toImage(600, 800);
+    return (await image.toByteData(format: ui.ImageByteFormat.png))!.buffer
+        .asUint8List();
   }
 }

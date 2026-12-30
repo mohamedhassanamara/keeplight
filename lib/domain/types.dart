@@ -101,18 +101,6 @@ class Settings {
     onboarded: onboarded ?? this.onboarded,
     remindersEnabled: remindersEnabled ?? this.remindersEnabled,
   );
-
-  Map<String, Object?> toJson() => {
-    'cigsPerDay': cigsPerDay,
-    'packPrice': packPrice,
-    'cigsPerPack': cigsPerPack,
-    'currency': currency,
-    'quitAt': quitAt,
-    'dangerWindows': dangerWindows.map((w) => w.toJson()).toList(),
-    'voiceNotePath': voiceNotePath,
-    'onboarded': onboarded,
-    'remindersEnabled': remindersEnabled,
-  };
 }
 
 /// Enum values carry the exact strings stored in SQLite.
@@ -150,6 +138,43 @@ enum Countermeasure {
       values.where((c) => c.id == id).firstOrNull;
 }
 
+/// How strong a craving was at the end of an SOS session.
+enum Outcome {
+  passed,
+  weaker,
+  strong,
+  smoked;
+
+  static Outcome? fromId(String? id) =>
+      values.where((o) => o.name == id).firstOrNull;
+}
+
+enum Place {
+  home,
+  work,
+  outside,
+  car,
+  bar,
+  friends;
+
+  static Place? fromId(String? id) =>
+      values.where((o) => o.name == id).firstOrNull;
+}
+
+/// The ways through a craving.
+enum SosTool {
+  breathe,
+  notice,
+  focus,
+  move,
+  voice,
+  reasons,
+  call;
+
+  static SosTool? fromId(String? id) =>
+      values.where((o) => o.name == id).firstOrNull;
+}
+
 enum EventType { resisted, slip }
 
 enum EventSource { sos, manual }
@@ -164,6 +189,9 @@ class CravingEvent {
     this.missing,
     required this.source,
     this.note,
+    this.intensity,
+    this.outcome,
+    this.place,
   });
 
   /// Null for an event the database has not stored yet.
@@ -175,28 +203,32 @@ class CravingEvent {
   final Countermeasure? missing;
   final EventSource source;
   final String? note;
+  final int? intensity; // 1..5, how strong it was
+  final Outcome? outcome;
+  final Place? place;
 
-  CravingEvent withId(int id) => CravingEvent(
-    id: id,
+  bool get isSlip => type == EventType.slip;
+
+  CravingEvent copyWith({
+    int? id,
+    Trigger? trigger,
+    Countermeasure? missing,
+    int? intensity,
+    Place? place,
+    String? note,
+  }) => CravingEvent(
+    id: id ?? this.id,
     type: type,
     at: at,
     cigarettes: cigarettes,
-    trigger: trigger,
-    missing: missing,
+    trigger: trigger ?? this.trigger,
+    missing: missing ?? this.missing,
     source: source,
-    note: note,
+    note: note ?? this.note,
+    intensity: intensity ?? this.intensity,
+    outcome: outcome,
+    place: place ?? this.place,
   );
-
-  Map<String, Object?> toJson() => {
-    'id': id,
-    'type': type.name,
-    'at': at,
-    'cigarettes': cigarettes,
-    'trigger': trigger?.id,
-    'missing': missing?.id,
-    'source': source.name,
-    'note': note,
-  };
 }
 
 class MilestoneSelfie {
@@ -217,6 +249,7 @@ class WishItem {
     required this.title,
     required this.price,
     required this.createdAt,
+    this.reachedAt,
   });
 
   final int id;
@@ -224,12 +257,79 @@ class WishItem {
   final double price;
   final int createdAt;
 
-  Map<String, Object> toJson() => {
-    'id': id,
-    'title': title,
-    'price': price,
-    'createdAt': createdAt,
-  };
+  /// When the savings first covered it. Never taken back.
+  final int? reachedAt;
+}
+
+/// One attempt at stopping. Choosing a new quit date ends one and starts
+/// another; none is ever deleted.
+class QuitSpan {
+  const QuitSpan({this.id, required this.start, this.end});
+  final int? id;
+  final int start;
+  final int? end;
+}
+
+/// "If this happens, I will…"
+class IfThenPlan {
+  const IfThenPlan({
+    this.id,
+    required this.trigger,
+    required this.ifText,
+    required this.thenText,
+    required this.updatedAt,
+  });
+  final int? id;
+  final Trigger trigger;
+  final String ifText;
+  final String thenText;
+  final int updatedAt;
+}
+
+enum ReasonKind { text, photo, audio }
+
+class Reason {
+  const Reason({
+    this.id,
+    required this.kind,
+    this.body = '',
+    this.path,
+    required this.createdAt,
+  });
+  final int? id;
+  final ReasonKind kind;
+  final String body;
+  final String? path; // relative to the documents folder
+  final int createdAt;
+}
+
+class CheckIn {
+  const CheckIn({
+    this.id,
+    required this.at,
+    required this.mood,
+    required this.urge,
+    this.note,
+  });
+  final int? id;
+  final int at;
+  final int mood; // 1 very low .. 5 very good
+  final int urge; // 0 none .. 4 very strong
+  final String? note;
+}
+
+/// One tool used in one SOS session, with how that round ended.
+class ToolUse {
+  const ToolUse({
+    required this.tool,
+    required this.at,
+    required this.seconds,
+    required this.outcome,
+  });
+  final SosTool tool;
+  final int at;
+  final int seconds;
+  final Outcome outcome;
 }
 
 const defaultDangerWindows = <DangerWindow>[

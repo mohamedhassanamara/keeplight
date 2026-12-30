@@ -39,3 +39,18 @@ int startOfLocalDay(int ms) {
   final d = DateTime.fromMillisecondsSinceEpoch(ms);
   return DateTime(d.year, d.month, d.day).millisecondsSinceEpoch;
 }
+
+/// Calendar arithmetic, so days with 23 or 25 hours are still one day.
+int nextLocalDay(int ms) {
+  final d = DateTime.fromMillisecondsSinceEpoch(ms);
+  return DateTime(d.year, d.month, d.day + 1).millisecondsSinceEpoch;
+}
+
+int startOfLocalWeek(int ms) {
+  final d = DateTime.fromMillisecondsSinceEpoch(ms);
+  return DateTime(
+    d.year,
+    d.month,
+    d.day - (d.weekday - 1),
+  ).millisecondsSinceEpoch;
+}
