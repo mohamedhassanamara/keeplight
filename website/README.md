@@ -35,14 +35,14 @@ GitHub Pages project subpath (`https://<user>.github.io/<repo>/`).
 
 ## Deploy
 
-`.github/workflows/deploy-website.yml` publishes the `website/` folder to GitHub Pages on every
-push to `main` that touches `website/**` (or the workflow itself). You can also run it manually
-from the **Actions** tab ("Deploy website" → **Run workflow**).
+`.github/workflows/deploy-website.yml` publishes to <https://mohamedhassanamara.github.io/keeplight/> on every
+push to `main` that changes `website/`. It can also be started by hand from the **Actions** tab.
 
-One-time setup in the GitHub repository:
-**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Before publishing, `tool/build_website.py` checks that every linked file and `#place` exists, and writes the full
+address into the share picture, the canonical links and the sitemap. If you use your own domain, set it under
+**Settings → Pages**; the next deployment picks it up.
 
 ## When the app is live
 
 Search for `STORE LINKS` in `index.html` (two places) and replace the "Coming soon" line with links to the App Store and
-Google Play. Social networks need a full address in `og:image`, so put the domain in front of `assets/og.jpg` once it is known.
+Google Play.
