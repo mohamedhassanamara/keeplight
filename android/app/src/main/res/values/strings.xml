@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sos">SOS</string>
+    <string name="sos_widget_about">One tap, and the three minutes start.</string>
+    <string name="widget_open">Open the app</string>
+    <string name="widget_first">First day</string>
+    <plurals name="widget_days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <plurals name="widget_left"><item quantity="one">In %d day</item><item quantity="other">In %d days</item></plurals>
+    <plurals name="widget_lanterns"><item quantity="one">%d lantern</item><item quantity="other">%d lanterns</item></plurals>
+</resources>

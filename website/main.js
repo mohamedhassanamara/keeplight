@@ -1,7 +1,7 @@
-/* Intercept landing site — small, dependency-free progressive enhancements. */
+/* Keeplight landing site — small, dependency-free progressive enhancements. */
 (function () {
   'use strict';
-  window.interceptReady = true;
+  window.keeplightReady = true;
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -66,32 +66,6 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
-  }
-
-  // ---- Live demo timer in the phone mockup ----
-  // Starts at 3d 04:12:37 and ticks forward from page load.
-  var timerEl = document.getElementById('demo-timer');
-  var avoidedEl = document.getElementById('demo-avoided');
-  var savedEl = document.getElementById('demo-saved');
-  if (timerEl) {
-    var startSeconds = 3 * 86400 + 4 * 3600 + 12 * 60 + 37;
-    var loadedAt = Date.now();
-    var perDay = 15;          // demo: cigarettes per day
-    var pricePerCig = 0.52;   // demo: price per cigarette
-    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-    var render = function () {
-      var s = startSeconds + Math.floor((Date.now() - loadedAt) / 1000);
-      var d = Math.floor(s / 86400);
-      var h = Math.floor((s % 86400) / 3600);
-      var m = Math.floor((s % 3600) / 60);
-      var sec = s % 60;
-      timerEl.textContent = d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(sec);
-      var avoided = Math.floor((s / 86400) * perDay);
-      if (avoidedEl) avoidedEl.textContent = String(avoided);
-      if (savedEl) savedEl.textContent = '\u20AC' + (avoided * pricePerCig).toFixed(2);
-    };
-    render();
-    setInterval(render, 1000);
   }
 
   // ---- Breathing label synced to the 8s CSS animation ----

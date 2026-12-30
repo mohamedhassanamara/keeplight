@@ -6,152 +6,116 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../domain/reminders.dart';
-import '../domain/types.dart';
+import '../core/l10n.dart';
 
-const dangerChannelId = 'danger-windows';
-const _payloadPrefix = 'danger:';
-const sosPayload = 'sos';
-const _baseId = 1000;
+/// One notification, ready to schedule.
+class Notice {
+  const Notice({
+    required this.at,
+    required this.title,
+    required this.body,
+    required this.route,
+  });
+  final DateTime at;
+  final String title;
+  final String body;
 
-typedef NotificationTapHandler = void Function(String? payload);
+  /// The page a tap opens.
+  final String route;
+}
 
 abstract final class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
-  static NotificationTapHandler? onTap;
+  static const _baseId = 2000;
 
-  static const _details = NotificationDetails(
-    android: AndroidNotificationDetails(
-      dangerChannelId,
-      'Danger window reminders',
-      channelDescription:
-          'A heads-up 10 minutes before the times you usually smoke.',
-      importance: Importance.defaultImportance,
-      priority: Priority.defaultPriority,
-      color: Color(0xFF5EEAD4),
-      playSound: false,
-    ),
-    iOS: DarwinNotificationDetails(
-      presentSound: false,
-      presentBadge: false,
-      presentBanner: true,
-      presentList: true,
-    ),
-  );
+  /// Demo profiles must never touch the real reminders.
+  static bool muted = false;
+  static void Function(String route)? onTap;
 
-  /// Sets up time zones and tap handling. Returns the payload of the
-  /// notification that launched the app, if any.
+  /// Sets up time zones and tap handling. Returns the page a notification
+  /// that launched the app asks for, if any.
   static Future<String?> init() async {
-    if (_initialized) return null;
+    if (_initialized || muted) return null;
     tzdata.initializeTimeZones();
     try {
       final info = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(info.identifier));
     } catch (_) {
-      // Fall back to UTC; reminders would then be off by the UTC offset.
+      // Falls back to UTC; reminders would then be off by the UTC offset.
     }
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        // Permissions are asked only when the user turns reminders on.
+        android: AndroidInitializationSettings('ic_lamp'),
+        // Permission is asked only when the user turns reminders on.
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
           requestSoundPermission: false,
         ),
       ),
-      onDidReceiveNotificationResponse: (response) =>
-          onTap?.call(response.payload),
+      onDidReceiveNotificationResponse: (r) {
+        final route = _route(r.payload);
+        if (route != null) onTap?.call(route);
+      },
     );
     _initialized = true;
     final launch = await _plugin.getNotificationAppLaunchDetails();
     return (launch?.didNotificationLaunchApp ?? false)
-        ? launch!.notificationResponse?.payload
+        ? _route(launch!.notificationResponse?.payload)
         : null;
   }
 
-  static bool isSosPayload(String? payload) =>
-      payload != null &&
-      (payload == sosPayload || payload.startsWith(_payloadPrefix));
+  /// Reminders of the version before had "sos" and "danger:…".
+  static String? _route(String? payload) => switch (payload) {
+    null => null,
+    final p when p.startsWith('/') => p,
+    _ => '/sos',
+  };
 
-  /// Returns (granted, canAskAgain).
+  static Future<bool> allowed() async =>
+      muted || await Permission.notification.isGranted;
+
   static Future<({bool granted, bool canAskAgain})> requestPermission() async {
-    var status = await Permission.notification.status;
-    if (status.isGranted) return (granted: true, canAskAgain: true);
-    status = await Permission.notification.request();
+    final status = await Permission.notification.request();
     return (
       granted: status.isGranted,
       canAskAgain: !status.isPermanentlyDenied,
     );
   }
 
-  static Future<void> cancelDangerWindowReminders() async {
-    final pending = await _plugin.pendingNotificationRequests();
-    for (final n in pending) {
-      if (n.payload?.startsWith(_payloadPrefix) ?? false) {
-        await _plugin.cancel(id: n.id);
-      }
-    }
-  }
-
-  static tz.TZDateTime _nextInstanceOf(int hour, int minute) {
-    final now = tz.TZDateTime.now(tz.local);
-    var at = tz.TZDateTime(
-      tz.local,
-      now.year,
-      now.month,
-      now.day,
-      hour,
-      minute,
+  /// Replaces everything that is scheduled with [notices].
+  static Future<void> replaceAll(List<Notice> notices) async {
+    if (muted || !_initialized) return;
+    await _plugin.cancelAll();
+    if (notices.isEmpty || !await Permission.notification.isGranted) return;
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'reminders',
+        tr('Reminders'),
+        importance: Importance.defaultImportance,
+        color: const Color(0xFFFFC55C),
+        playSound: false,
+        visibility: NotificationVisibility.private,
+      ),
+      iOS: const DarwinNotificationDetails(
+        presentSound: false,
+        presentBadge: false,
+        presentBanner: true,
+        presentList: true,
+      ),
     );
-    if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
-    return at;
-  }
-
-  /// Cancel ours, then schedule the current set. Safe to call any number of times.
-  static Future<int> syncDangerWindowReminders(
-    List<DangerWindow> windows,
-    bool enabled,
-  ) async {
-    if (!_initialized) return 0;
-    await cancelDangerWindowReminders();
-    if (!enabled) return 0;
-    if (!await Permission.notification.isGranted) return 0;
-
-    var count = 0;
-    for (var i = 0; i < windows.length; i++) {
-      final window = windows[i];
-      if (!window.enabled) continue;
-      final t = reminderTime(window);
+    for (final (i, n) in notices.indexed) {
       await _plugin.zonedSchedule(
         id: _baseId + i,
-        title: '${window.label} in $reminderLeadMinutes minutes',
-        body:
-            'A craving wave may rise soon. Tap to open a 3-minute SOS session.',
-        scheduledDate: _nextInstanceOf(t.hour, t.minute),
-        notificationDetails: _details,
-        // Inexact is fine for a heads-up and needs no exact-alarm permission.
+        title: n.title,
+        body: n.body,
+        scheduledDate: tz.TZDateTime.from(n.at, tz.local),
+        notificationDetails: details,
+        // Inexact is fine here and needs no exact-alarm permission.
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        matchDateTimeComponents: DateTimeComponents.time, // repeat daily
-        payload: '$_payloadPrefix${window.id}',
+        payload: n.route,
       );
-      count++;
     }
-    return count;
-  }
-
-  /// Development helper: fires once after 5 seconds.
-  static Future<void> sendTestReminder() async {
-    await _plugin.zonedSchedule(
-      id: 999,
-      title: 'Test reminder',
-      body: 'Tap to open SOS.',
-      scheduledDate: tz.TZDateTime.now(tz.local)
-          .add(const Duration(seconds: 5)),
-      notificationDetails: _details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      payload: sosPayload,
-    );
   }
 }

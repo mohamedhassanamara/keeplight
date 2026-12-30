@@ -1,75 +1,95 @@
 import 'dart:math' as math;
 
-const sosTotalMs = 180000;
+/// The three minutes. Everything on screen, in the hand and in the ear is
+/// read from the same elapsed time, so nothing can drift apart.
+const roundMs = 180000;
+const inhaleMs = 4000;
+const exhaleMs = 6000;
+const breathMs = inhaleMs + exhaleMs;
 
-enum SosPhase { breathe, focus, voice }
+class Breath {
+  const Breath(this.inhale, this.level, this.cycle, this.secondsLeft);
+  final bool inhale;
 
-class SosPhaseInfo {
-  const SosPhaseInfo(this.id, this.title, this.startMs, this.endMs);
-  final SosPhase id;
-  final String title;
-  final int startMs;
-  final int endMs;
+  /// 0 empty, 1 full.
+  final double level;
+  final int cycle;
+  final int secondsLeft;
 }
 
-const sosPhases = <SosPhaseInfo>[
-  SosPhaseInfo(SosPhase.breathe, 'Breathe', 0, 60000),
-  SosPhaseInfo(SosPhase.focus, 'Focus', 60000, 135000),
-  SosPhaseInfo(SosPhase.voice, 'Listen', 135000, sosTotalMs),
-];
+double _soft(double t) => .5 - .5 * math.cos(t.clamp(0, 1) * math.pi);
 
-SosPhase sosPhaseAt(int elapsedMs) {
-  for (final p in sosPhases) {
-    if (elapsedMs >= p.startMs && elapsedMs < p.endMs) return p.id;
+Breath breathAt(int ms) {
+  final cycle = ms ~/ breathMs, at = ms % breathMs;
+  return at < inhaleMs
+      ? Breath(
+          true,
+          _soft(at / inhaleMs),
+          cycle,
+          ((inhaleMs - at) / 1000).ceil(),
+        )
+      : Breath(
+          false,
+          1 - _soft((at - inhaleMs) / exhaleMs),
+          cycle,
+          ((breathMs - at) / 1000).ceil(),
+        );
+}
+
+/// How strong the storm looks: there from the start, at its peak a little
+/// before the middle, low at the end. It never claims to be over by itself.
+double stormAt(int ms, {int round = 0}) {
+  final t = (ms / roundMs).clamp(0.0, 1.0);
+  final from = round == 0 ? .32 : .55;
+  return t < .42
+      ? from + (1 - from) * _soft(t / .42)
+      : 1 - .8 * _soft((t - .42) / .58);
+}
+
+/// The signal flags of the focus game. Each has its own shape, so colour is
+/// never the only difference.
+enum Flag { sun, wave, stone, leaf }
+
+class FlagRound {
+  const FlagRound(this.word, this.flag);
+
+  /// What the text claims, and what the flag is.
+  final Flag word, flag;
+}
+
+/// Mostly the word and the flag disagree: that is what takes the attention.
+FlagRound nextFlag(math.Random r, [FlagRound? last]) {
+  final all = [...Flag.values]..remove(last?.flag);
+  final flag = all[r.nextInt(all.length)];
+  if (r.nextDouble() < .2) return FlagRound(flag, flag);
+  final others = [...Flag.values]..remove(flag);
+  return FlagRound(others[r.nextInt(others.length)], flag);
+}
+
+/// Repeat the lanterns: a row that grows by one each time it is right, and is
+/// one shorter, not over, when it is not.
+class LanternGame {
+  LanternGame([math.Random? random]) : _r = random ?? math.Random() {
+    row = [for (var i = 0; i < 3; i++) _r.nextInt(4)];
   }
-  return SosPhase.voice;
+  final math.Random _r;
+  late List<int> row;
+  int at = 0;
+  int best = 0;
+
+  /// true: right; false: not this one; null: the row is complete.
+  bool? press(int i) {
+    if (i != row[at]) {
+      row = [
+        for (var j = 0; j < math.max(2, row.length - 1); j++) _r.nextInt(4),
+      ];
+      at = 0;
+      return false;
+    }
+    if (++at < row.length) return true;
+    best = math.max(best, row.length);
+    row = [...row, _r.nextInt(4)];
+    at = 0;
+    return null;
+  }
 }
-
-/// 0..1 progress inside one phase, for the segmented bar.
-double phaseFraction(SosPhaseInfo phase, int elapsedMs) {
-  if (elapsedMs <= phase.startMs) return 0;
-  if (elapsedMs >= phase.endMs) return 1;
-  return (elapsedMs - phase.startMs) / (phase.endMs - phase.startMs);
-}
-
-enum BreathStepKind { inhale, topUp, exhale, hold }
-
-class BreathStep {
-  const BreathStep(this.kind, this.label, this.durationMs, this.scale);
-  final BreathStepKind kind;
-  final String label;
-  final int durationMs;
-  final double scale; // circle size at the end of the step
-}
-
-/// Cyclic sighing: a full inhale, a short second "top-up" inhale, a long exhale.
-const physiologicalSigh = <BreathStep>[
-  BreathStep(BreathStepKind.inhale, 'Breathe in through your nose', 2000, 0.85),
-  BreathStep(BreathStepKind.topUp, 'One more short sip of air', 1000, 1),
-  BreathStep(BreathStepKind.exhale, 'Long, slow breath out', 6000, 0.45),
-];
-
-const boxBreathing = <BreathStep>[
-  BreathStep(BreathStepKind.inhale, 'Breathe in… 4', 4000, 1),
-  BreathStep(BreathStepKind.hold, 'Hold… 4', 4000, 1),
-  BreathStep(BreathStepKind.exhale, 'Breathe out… 4', 4000, 0.45),
-  BreathStep(BreathStepKind.hold, 'Hold… 4', 4000, 0.45),
-];
-
-const affirmations = <String>[
-  'This wave is already passing. You are still here.',
-  'A craving is a feeling, not an order.',
-  'You have ridden waves before. This is one more.',
-  'Every craving you ride makes the next one weaker.',
-];
-
-typedef RandomSource = double Function();
-
-final _rng = math.Random();
-double defaultRandom() => _rng.nextDouble();
-
-String pickAffirmation([RandomSource random = defaultRandom]) =>
-    affirmations[(random() * affirmations.length).floor().clamp(
-      0,
-      affirmations.length - 1,
-    )];

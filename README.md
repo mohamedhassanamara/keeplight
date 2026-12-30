@@ -1,110 +1,65 @@
-# Intercept: ride the craving, keep the progress
+# Keeplight: keep the light on
 
-An offline smoking-cessation app for Android and iOS, built with Flutter. This is a Flutter port of the
-"Intercept — React Native Guided Project Walkthrough".
+An offline quit-smoking app for iPhone and Android, built with Flutter. A craving is a storm coming in from the sea. The user keeps the lighthouse on until it passes, and the coast slowly comes back to life.
 
-> **Health disclaimer:** Intercept is a self-help support tool. It is not medical treatment, does not diagnose
-> anything, and does not replace a doctor, pharmacist, or stop-smoking service. Health milestones are general
-> population information from public health bodies, not predictions for one person.
+> **Keeplight is self-help. It is not a medical treatment and has not been tested in a clinical study.** Support from a doctor, pharmacist or stop-smoking service, including nicotine replacement or medicine, can help more than an app alone; using them never counts as a slip. People who are pregnant, have a heart or mental health condition, or take medicine regularly should speak to a doctor first. Made for adults.
 
-## Features
+## What it does
 
 | Area | What the user sees |
 | --- | --- |
-| Onboarding | Cigarettes/day, pack price, quit time, danger windows, day-one voice note |
-| Today | Greeting + day count, rolling smoke-free timer, count-up stats, glowing Harm-Reduction dial, next milestone, rippling SOS, tip of the day |
-| SOS (180 s) | Breathing orb with step countdown + haptics (sigh or box); four focus games (Colors, Numbers, Bubbles, Echo); voice note + affirmation; hold-to-ride anchor with hold timer; confetti finish |
-| Milestones | Timeline with locked/unlocked cards, countdowns, WHO/NHS sources, milestone selfies, savings wishlist |
-| Log | "I resisted" (with Undo) and "I slipped" with a non-punitive 3-step debrief |
-| Insights | 7/30/90-day trend, 24-hour "when cravings hit" chart, danger-window suggestion |
-| Reminders | Local notification 10 minutes before each enabled danger window; tapping it opens SOS |
+| SOS | One tap from every screen, a widget, Siri, the Action button or the Android quick tile. Breathing starts at once; seven tools can be switched without losing the time; one honest question at the end |
+| Today | The coast, smoke-free days, one next action, SOS |
+| Journey | Twelve places along the shore with their sources, private photos, a savings goal |
+| Patterns | When cravings come, how strong they are, what helped, a forecast that says why, a weekly story |
+| Plan | If-then plans, reasons, a note to yourself, one person to call, 34 short lessons |
+| Slips | A debrief under a minute that changes the plan. Days, lanterns, places and ranks are never taken away |
+| Keeper | Ranks, small daily quests, the weekly storm, what came back to the coast, a shop for looks only |
+| Settings | Reminders (few and quiet), backup and restore, Face ID for photos, help when things are dark |
 
-The timer never resets. Slips only adjust the success rate.
+No account, no server, no analytics, no ads, no network calls. Links open the browser only when tapped.
 
-## Architecture
+## Code
 
 ```text
 lib/
-  main.dart            boot (media paths, notifications, database), error/loading gate
-  app.dart             go_router: onboarding redirect, bottom tabs (StatefulShellRoute), modal routes
-  theme/               colors, spacing, radii, ThemeData
-  domain/              pure Dart logic, no Flutter imports (unit-tested)
-  db/                  sqflite connection + versioned migrations, repository (the only SQL)
-  store/app_store.dart ChangeNotifier: the single source of state; keeps DB, files and reminders in sync
-  services/            haptics, media files, local notifications
-  widgets/             reusable UI (buttons, steppers, chips, dial, charts, recorder, settings fields)
-  screens/             one file per screen
-  features/sos/        the SOS session, breathing circle, focus games, voice phase
+  main.dart, app.dart, shell.dart   start, routes, tabs
+  core/       theme, motion, sound and haptics, drawing, localisation, shared widgets
+  domain/     every rule, plain Dart, tested: days, money, forecast, reminders, XP
+  db/         schema with migrations, and the only SQL
+  store/      the one source of state
+  services/   native bridge, media, notifications, backup
+  content/    labels and the texts in assets/content/<language>/
+  features/   one folder per part of the app; coast/ and companion/ are drawn in code
+  debug/      demo profiles, debug builds only, with their own database
+ios/KeeplightWidgets, ios/Shared    widgets, Control Center button, shortcut
+android/…/Sos.kt                    quick tile and widget
+tool/         scripts below
 ```
 
-Screens only talk to the store; the store is the only caller of the repository; `domain/` holds every rule.
-
-## Tech stack
-
-| Concern | React Native guide | This Flutter port |
-| --- | --- | --- |
-| Navigation | Expo Router + `Stack.Protected` | `go_router` with `redirect` + `refreshListenable` |
-| State | Zustand | `provider` + `ChangeNotifier` |
-| Database | expo-sqlite | `sqflite` (same schema and migrations) |
-| Animation / SVG | Reanimated, react-native-svg | implicit animations, `CustomPainter` |
-| Audio | expo-audio | `record` + `just_audio` + `audio_session` |
-| Camera | expo-camera | `camera` |
-| Files | expo-file-system | `path_provider` + `dart:io` (relative paths stored) |
-| Notifications | expo-notifications | `flutter_local_notifications` + `timezone` |
-| Permissions | per-module APIs | `permission_handler` |
-| Keep awake | expo-keep-awake | `wakelock_plus` |
-
-One deliberate difference: React Native's responder system cannot reliably track a held anchor and a second
-finger tapping the game, so the guide rests the anchor during the Stroop phase. Flutter delivers each pointer
-independently, so here the hold-to-ride anchor stays active for the whole session.
-
-## Run it
+## Work on it
 
 ```bash
-flutter pub get
 flutter run
-```
-
-Camera, microphone, haptics and notifications need a physical phone to test properly.
-
-## Tests
-
-```bash
+flutter analyze
 flutter test
 ```
 
-Unit tests cover the progress math, milestones, analytics bucketing, Stroop rounds, wishlist allocation,
-settings validation, quit-time and reminder arithmetic.
+| Script | Use |
+| --- | --- |
+| `tool/go.sh DEVICE` | Build for the simulator and install |
+| `tool/screens.sh DEVICE OUT PROFILE name=/route …` | Photograph screens with a demo profile: `before day1 day3 day30 day90 day365` |
+| `tool/film.sh`, `tool/look/frames.swift` | Film a moment and look at its frames |
+| `dart run tool/l10n.dart` | Collect all texts into `assets/l10n/en.json` |
+| `flutter test tool/look/icon_test.dart` | Draw the app icon in every size |
+| `tool/make_sounds.py`, `tool/voice/record.py` | Make the sounds and the recorded guide |
 
-## Look and feel
+To add a language, translate `assets/l10n/en.json` and the files in `assets/content/en/` into files with the new code. Layouts are checked for right to left.
 
-- Shared motion kit in `lib/widgets/motion.dart`: staggered entrances, press feedback, count-ups, rolling digits, drifting ambient glow, confetti. Everything honours the system "reduce motion" setting.
-- Translucent blurred tab bar, gradient cards (`cardDecoration` in `lib/theme/theme.dart`), Cupertino page transitions on iOS.
+The website in `website/` is static and deploys from `main`; see `website/README.md`.
 
-## App icon
+## Sources and licences
 
-The icon (a progress ring around a rising wave) is drawn in code by `BrandMarkPainter` (`lib/widgets/brand_mark.dart`), which the app also uses for its in-app brand mark. To regenerate every iOS, Android (legacy, round, adaptive) and website size:
+Health statements come from pages of the NHS and the WHO, listed with date in [docs/next/HEALTH_SOURCES.md](docs/next/HEALTH_SOURCES.md). The font is Readex Pro (OFL), the icons are Phosphor (MIT). The guide's voice was generated with Kokoro-82M v1.0 (Apache 2.0); the model is not in the app. Art, sounds and texts are original.
 
-```bash
-flutter test tool/generate_icons_test.dart && ./tool/strip_ios_icon_alpha.sh
-```
-
-## Landing website
-
-A static, tracker-free site lives in `website/` and deploys to GitHub Pages via `.github/workflows/deploy-website.yml` on pushes to `main` that touch `website/`. One-time setup: repo Settings → Pages → Source: GitHub Actions. Preview locally with `python3 -m http.server -d website 8000`. See `website/README.md`.
-
-## Not ported yet
-
-- Branded splash image (the launch background is already navy).
-- Store builds and signing (the guide's EAS phase has no direct Flutter equivalent; use `flutter build appbundle` / `flutter build ipa`).
-
-## Privacy
-
-Everything stays on the phone: settings, logs, the voice note and selfies. No account, no server, no analytics.
-
-## Sources
-
-- [WHO: Health benefits of smoking cessation](https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation)
-- [NHS Better Health: What could happen when you quit smoking](https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/what-could-happen-when-you-quit-smoking/)
-- [NHS Better Health: Understand your smoking triggers and cravings](https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/)
-- [Balban et al. (2023), Cell Reports Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947)
+Design, decisions and the report of the last large change are in [docs/next](docs/next/REPORT.md).

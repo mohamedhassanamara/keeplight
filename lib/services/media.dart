@@ -10,9 +10,23 @@ abstract final class Media {
   static late String _tempPath;
 
   /// Call once at startup so the rest of the API can stay synchronous.
-  static Future<void> init() async {
+  /// [subfolder] keeps the files of a demo profile apart from the real ones.
+  static Future<void> init({String? subfolder}) async {
     _documentsPath = (await getApplicationDocumentsDirectory()).path;
+    if (subfolder != null) {
+      _documentsPath = p.join(_documentsPath, subfolder);
+    }
     _tempPath = (await getTemporaryDirectory()).path;
+  }
+
+  /// The folder everything relative is relative to.
+  static String get root => _documentsPath;
+  static String get temp => _tempPath;
+
+  /// For tests.
+  static void useFolders(String documents, String temp) {
+    _documentsPath = documents;
+    _tempPath = temp;
   }
 
   static File resolve(String relativePath) =>

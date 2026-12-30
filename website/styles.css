@@ -1,18 +1,18 @@
-/* Intercept landing site — no external resources, system fonts only. */
+/* Keeplight landing site — no external resources, system fonts only. */
 
 :root {
-  --bg: #0B1220;
-  --surface: #141C2E;
-  --surface-alt: #1B2540;
-  --border: #26324F;
+  --bg: #07121B;
+  --surface: #132533;
+  --surface-alt: #1B3142;
+  --border: #27404F;
   --text: #E8EEFC;
   --text-muted: #8C9AB8;
-  --primary: #5EEAD4;
-  --accent: #22D3EE;
+  --primary: #FFC55C;
+  --accent: #7FD6C2;
   --deep-teal: #0F766E;
   --success: #4ADE80;
   --warning: #FBBF24;
-  --sos: #EF4444;
+  --sos: #FFC55C;
 
   --radius-sm: 10px;
   --radius: 16px;
@@ -646,3 +646,6 @@ p  { margin: 0 0 1em; }
   .craving-wave .area { opacity: 1; }
   .hours i { transform: none; }
 }
+
+/* A real screenshot instead of a drawn phone. */
+.shot { display: block; width: min(300px, 78vw); height: auto; margin-inline: auto; border-radius: 40px; border: 1px solid var(--border); }

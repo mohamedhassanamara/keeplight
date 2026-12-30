@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 
+import '../domain/game.dart';
 import '../domain/types.dart';
 import 'database.dart';
 
@@ -42,6 +43,9 @@ CravingEvent _rowToEvent(Map<String, Object?> row) => CravingEvent(
   missing: Countermeasure.fromId(row['missing_countermeasure'] as String?),
   source: row['source'] == 'sos' ? EventSource.sos : EventSource.manual,
   note: row['note'] as String?,
+  intensity: row['intensity'] as int?,
+  outcome: Outcome.fromId(row['outcome'] as String?),
+  place: Place.fromId(row['place'] as String?),
 );
 
 Map<String, Object?> _eventToRow(CravingEvent e) => {
@@ -52,6 +56,9 @@ Map<String, Object?> _eventToRow(CravingEvent e) => {
   'missing_countermeasure': e.missing?.id,
   'source': e.source.name,
   'note': e.note,
+  'intensity': e.intensity,
+  'outcome': e.outcome?.name,
+  'place': e.place?.name,
 };
 
 // ---------- settings ----------
@@ -123,6 +130,16 @@ Future<List<CravingEvent>> listEvents([int sinceMs = 0]) async {
   return rows.map(_rowToEvent).toList();
 }
 
+Future<void> updateEvent(CravingEvent event) async {
+  final db = await getDb();
+  await db.update(
+    'events',
+    _eventToRow(event),
+    where: 'id = ?',
+    whereArgs: [event.id],
+  );
+}
+
 Future<void> deleteEvent(int id) async {
   final db = await getDb();
   await db.delete('events', where: 'id = ?', whereArgs: [id]);
@@ -174,9 +191,20 @@ Future<List<WishItem>> listWishlist() async {
           title: r['title'] as String,
           price: (r['price'] as num).toDouble(),
           createdAt: (r['created_at'] as num).toInt(),
+          reachedAt: r['reached_at'] as int?,
         ),
       )
       .toList();
+}
+
+Future<void> markWishReached(int id, int at) async {
+  final db = await getDb();
+  await db.update(
+    'wishlist',
+    {'reached_at': at},
+    where: 'id = ?',
+    whereArgs: [id],
+  );
 }
 
 Future<WishItem> addWishItem(String title, double price) async {
@@ -195,17 +223,254 @@ Future<void> deleteWishItem(int id) async {
   await db.delete('wishlist', where: 'id = ?', whereArgs: [id]);
 }
 
+// ---------- prefs ----------
+
+Future<Map<String, String>> loadPrefs() async {
+  final rows = await (await getDb()).query('prefs');
+  return {for (final r in rows) r['key'] as String: r['value'] as String};
+}
+
+Future<void> savePref(String key, String? value) async {
+  final db = await getDb();
+  if (value == null) {
+    await db.delete('prefs', where: 'key = ?', whereArgs: [key]);
+  } else {
+    await db.insert('prefs', {
+      'key': key,
+      'value': value,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+}
+
+// ---------- quits ----------
+
+Future<List<QuitSpan>> listQuits() async {
+  final rows = await (await getDb()).query('quits', orderBy: 'start_at');
+  return [
+    for (final r in rows)
+      QuitSpan(
+        id: r['id'] as int,
+        start: r['start_at'] as int,
+        end: r['end_at'] as int?,
+      ),
+  ];
+}
+
+Future<void> saveQuit(QuitSpan q) async {
+  final db = await getDb();
+  final row = {'start_at': q.start, 'end_at': q.end};
+  if (q.id == null) {
+    await db.insert('quits', row);
+  } else {
+    await db.update('quits', row, where: 'id = ?', whereArgs: [q.id]);
+  }
+}
+
+// ---------- plans, reasons, check-ins, tools ----------
+
+Future<List<IfThenPlan>> listPlans() async {
+  final rows = await (await getDb()).query('plans', orderBy: 'updated_at DESC');
+  return [
+    for (final r in rows)
+      IfThenPlan(
+        id: r['id'] as int,
+        trigger: Trigger.fromId(r['trigger_kind'] as String) ?? Trigger.other,
+        ifText: r['if_text'] as String,
+        thenText: r['then_text'] as String,
+        updatedAt: r['updated_at'] as int,
+      ),
+  ];
+}
+
+Future<void> savePlan(IfThenPlan p) async {
+  final db = await getDb();
+  final row = {
+    'trigger_kind': p.trigger.id,
+    'if_text': p.ifText,
+    'then_text': p.thenText,
+    'updated_at': p.updatedAt,
+  };
+  if (p.id == null) {
+    await db.insert('plans', row);
+  } else {
+    await db.update('plans', row, where: 'id = ?', whereArgs: [p.id]);
+  }
+}
+
+Future<void> deletePlan(int id) async =>
+    (await getDb()).delete('plans', where: 'id = ?', whereArgs: [id]);
+
+Future<List<Reason>> listReasons() async {
+  final rows = await (await getDb()).query('reasons', orderBy: 'created_at');
+  return [
+    for (final r in rows)
+      Reason(
+        id: r['id'] as int,
+        kind:
+            ReasonKind.values.asNameMap()[r['kind'] as String] ??
+            ReasonKind.text,
+        body: r['body'] as String,
+        path: r['path'] as String?,
+        createdAt: r['created_at'] as int,
+      ),
+  ];
+}
+
+Future<void> insertReason(Reason r) async => (await getDb()).insert('reasons', {
+  'kind': r.kind.name,
+  'body': r.body,
+  'path': r.path,
+  'created_at': r.createdAt,
+});
+
+Future<void> deleteReason(int id) async =>
+    (await getDb()).delete('reasons', where: 'id = ?', whereArgs: [id]);
+
+Future<List<CheckIn>> listCheckIns() async {
+  final rows = await (await getDb()).query('checkins', orderBy: 'at DESC');
+  return [
+    for (final r in rows)
+      CheckIn(
+        id: r['id'] as int,
+        at: r['at'] as int,
+        mood: r['mood'] as int,
+        urge: r['urge'] as int,
+        note: r['note'] as String?,
+      ),
+  ];
+}
+
+Future<void> insertCheckIn(CheckIn c) async => (await getDb()).insert(
+  'checkins',
+  {'at': c.at, 'mood': c.mood, 'urge': c.urge, 'note': c.note},
+);
+
+Future<List<ToolUse>> listToolUses() async {
+  final rows = await (await getDb()).query('tool_uses', orderBy: 'at DESC');
+  return [
+    for (final r in rows)
+      if (SosTool.fromId(r['tool'] as String) case final tool?)
+        ToolUse(
+          tool: tool,
+          at: r['at'] as int,
+          seconds: r['seconds'] as int,
+          outcome: Outcome.fromId(r['outcome'] as String) ?? Outcome.strong,
+        ),
+  ];
+}
+
+Future<void> insertToolUses(List<ToolUse> uses) async {
+  final batch = (await getDb()).batch();
+  for (final u in uses) {
+    batch.insert('tool_uses', {
+      'tool': u.tool.name,
+      'at': u.at,
+      'seconds': u.seconds,
+      'outcome': u.outcome.name,
+    });
+  }
+  await batch.commit(noResult: true);
+}
+
+// ---------- game ----------
+
+Future<List<LedgerEntry>> listLedger() async {
+  final rows = await (await getDb()).query('ledger', orderBy: 'at');
+  return [
+    for (final r in rows)
+      LedgerEntry(
+        at: r['at'] as int,
+        source: r['source'] as String,
+        ref: r['ref'] as String,
+        xp: r['xp'] as int,
+        coins: r['coins'] as int,
+      ),
+  ];
+}
+
+Future<void> insertLedger(LedgerEntry e) async => (await getDb()).insert(
+  'ledger',
+  {'source': e.source, 'ref': e.ref, 'at': e.at, 'xp': e.xp, 'coins': e.coins},
+  conflictAlgorithm: ConflictAlgorithm.ignore,
+);
+
+/// kind → id → when.
+Future<Map<String, Map<String, int>>> loadEarned() async {
+  final rows = await (await getDb()).query('earned');
+  final all = <String, Map<String, int>>{};
+  for (final r in rows) {
+    (all[r['kind'] as String] ??= {})[r['id'] as String] = r['at'] as int;
+  }
+  return all;
+}
+
+Future<void> insertEarned(String kind, String id, int at) async =>
+    (await getDb()).insert('earned', {
+      'kind': kind,
+      'id': id,
+      'at': at,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
+
+/// For things that change their time, such as when Gale said a line.
+Future<void> replaceEarned(String kind, String id, int at) async =>
+    (await getDb()).insert('earned', {
+      'kind': kind,
+      'id': id,
+      'at': at,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+
+typedef StormRow = ({
+  int weekStart,
+  Trigger? trigger,
+  int strength,
+  int? brokenAt,
+});
+
+Future<List<StormRow>> listStorms() async {
+  final rows = await (await getDb()).query(
+    'storms',
+    orderBy: 'week_start DESC',
+  );
+  return [
+    for (final r in rows)
+      (
+        weekStart: r['week_start'] as int,
+        trigger: Trigger.fromId(r['trigger_kind'] as String?),
+        strength: r['strength'] as int,
+        brokenAt: r['broken_at'] as int?,
+      ),
+  ];
+}
+
+Future<void> saveStorm(StormRow s) async => (await getDb()).insert('storms', {
+  'week_start': s.weekStart,
+  'trigger_kind': s.trigger?.id,
+  'strength': s.strength,
+  'broken_at': s.brokenAt,
+}, conflictAlgorithm: ConflictAlgorithm.replace);
+
 // ---------- danger zone ----------
+
+const allTables = [
+  'events',
+  'settings',
+  'milestone_selfies',
+  'wishlist',
+  'prefs',
+  'quits',
+  'plans',
+  'reasons',
+  'checkins',
+  'tool_uses',
+  'ledger',
+  'earned',
+  'storms',
+];
 
 Future<void> resetAllData() async {
   final db = await getDb();
   await db.transaction((txn) async {
-    for (final table in [
-      'events',
-      'settings',
-      'milestone_selfies',
-      'wishlist',
-    ]) {
+    for (final table in allTables) {
       await txn.delete(table);
     }
   });
