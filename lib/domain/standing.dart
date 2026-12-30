@@ -125,5 +125,21 @@ Standing standingAt({
   );
 }
 
+/// When [offsetMs] without a cigarette was first reached: in the first run that
+/// was long enough, even if a later slip started a new one.
+int firstReached({
+  required int quitAt,
+  required Iterable<int> slips,
+  required int offsetMs,
+  required int now,
+}) {
+  final starts = [quitAt, ...slips.where((s) => s > quitAt)]..sort();
+  for (final (i, start) in starts.indexed) {
+    final end = i + 1 < starts.length ? starts[i + 1] : now;
+    if (end - start >= offsetMs) return start + offsetMs;
+  }
+  return now;
+}
+
 bool _within(QuitSpan q, int at) =>
     at >= q.start && (q.end == null || at < q.end!);

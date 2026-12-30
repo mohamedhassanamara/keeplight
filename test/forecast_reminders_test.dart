@@ -9,8 +9,13 @@ final now = DateTime(2026, 6, 20, 11);
 CravingEvent craving(int daysAgo, int hour, {int? intensity, Trigger? t}) =>
     CravingEvent(
       type: EventType.resisted,
-      at: DateTime(now.year, now.month, now.day - daysAgo, hour, 20)
-          .millisecondsSinceEpoch,
+      at: DateTime(
+        now.year,
+        now.month,
+        now.day - daysAgo,
+        hour,
+        20,
+      ).millisecondsSinceEpoch,
       cigarettes: 0,
       source: EventSource.sos,
       intensity: intensity,
@@ -57,7 +62,9 @@ void main() {
 
   group('forecast', () {
     test('says what is missing until there is enough', () {
-      final few = makeForecast([for (var i = 1; i < 7; i++) craving(i, 13)], ms);
+      final few = makeForecast([
+        for (var i = 1; i < 7; i++) craving(i, 13),
+      ], ms);
       expect(few.ready, isFalse);
       expect(few.missingCravings, 4);
       final short = makeForecast([
@@ -134,7 +141,13 @@ void main() {
       final all = plan(
         quit: DateTime(2026, 6, 1),
         own: const [
-          DangerWindow(id: 'n', label: 'n', hour: 23, minute: 30, enabled: true),
+          DangerWindow(
+            id: 'n',
+            label: 'n',
+            hour: 23,
+            minute: 30,
+            enabled: true,
+          ),
           DangerWindow(id: 'e', label: 'e', hour: 6, minute: 0, enabled: true),
         ],
         milestone: DateTime(2026, 6, 22, 3).millisecondsSinceEpoch,
@@ -145,14 +158,15 @@ void main() {
 
     test('a forecast replaces the fixed times and comes 15 minutes before', () {
       final f = Forecast(
-        windows: const [
-          RiskWindow(hour: 13, hits: 4, of: 6, strongOnly: true),
-        ],
+        windows: const [RiskWindow(hour: 13, hits: 4, of: 6, strongOnly: true)],
         missingCravings: 0,
         missingDays: 0,
       );
-      final risk = plan(quit: DateTime(2026, 5, 1), own: many, forecast: f)
-          .where((r) => r.kind == ReminderKind.risk);
+      final risk = plan(
+        quit: DateTime(2026, 5, 1),
+        own: many,
+        forecast: f,
+      ).where((r) => r.kind == ReminderKind.risk);
       expect(risk, hasLength(10));
       expect(risk.every((r) => r.at.hour == 12 && r.at.minute == 45), isTrue);
     });

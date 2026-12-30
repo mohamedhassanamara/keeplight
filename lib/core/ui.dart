@@ -464,6 +464,7 @@ class Heading extends StatelessWidget {
       children: [
         Expanded(
           child: Semantics(
+            container: true,
             header: true,
             child: Text(text, style: Type.heading),
           ),
@@ -580,6 +581,7 @@ class SubPage extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 20),
                     child: Semantics(
+                      container: true,
                       header: true,
                       child: Text(title!, style: Type.title),
                     ),

@@ -175,17 +175,20 @@ class _WordsState extends State<_Words> {
             cacheWidth: 1000,
           ),
         ),
-      TextField(
-        controller: _text,
-        autofocus: true,
-        minLines: 2,
-        maxLines: 5,
-        maxLength: 160,
-        style: Type.body,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(
-          hintText: tr('Lina asking me to come and play'),
-          counterStyle: Type.label.copyWith(color: context.c.muted),
+      Semantics(
+        container: true,
+        child: TextField(
+          controller: _text,
+          autofocus: true,
+          minLines: 2,
+          maxLines: 5,
+          maxLength: 160,
+          style: Type.body,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            hintText: tr('Lina asking me to come and play'),
+            counterStyle: Type.label.copyWith(color: context.c.muted),
+          ),
         ),
       ),
       LampButton(tr('Keep it'), onTap: () => context.pop(_text.text.trim())),

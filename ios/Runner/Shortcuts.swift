@@ -13,7 +13,7 @@ struct InterceptShortcuts: AppShortcutsProvider {
         "Keep the light on with \(.applicationName)",
       ],
       shortTitle: "SOS",
-      systemImageName: "light.beacon.max.fill"
+      systemImageName: "wind"
     )
   }
 }

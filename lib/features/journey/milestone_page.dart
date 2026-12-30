@@ -44,7 +44,11 @@ class MilestonePage extends StatelessWidget {
           style: Type.label.copyWith(color: c.lightText),
         ),
         const SizedBox(height: 4),
-        Semantics(header: true, child: Text(text.title, style: Type.title)),
+        Semantics(
+          container: true,
+          header: true,
+          child: Text(text.title, style: Type.title),
+        ),
         const SizedBox(height: 12),
         Text(text.body, style: Type.body.copyWith(fontSize: 18)),
         SourceLink(text.source),

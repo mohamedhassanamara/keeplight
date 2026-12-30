@@ -117,7 +117,7 @@ private struct Scene: View {
 
 private struct SOSLabel: View {
   var body: some View {
-    Label("SOS", systemImage: "light.beacon.max.fill")
+    Label("SOS", systemImage: "wind")
       .font(.system(size: 15, weight: .semibold, design: .rounded))
       .foregroundStyle(Color.onLight)
       .padding(.horizontal, 14).padding(.vertical, 9)
@@ -153,16 +153,16 @@ private struct SOSView: View {
   var body: some View {
     switch family {
     case .accessoryInline:
-      Label("SOS", systemImage: "light.beacon.max.fill").ground { Color.clear }
+      Label("SOS", systemImage: "wind").ground { Color.clear }
     case .accessoryCircular:
       ZStack {
         AccessoryWidgetBackground()
-        Image(systemName: "light.beacon.max.fill").font(.system(size: 25)).widgetAccentable()
+        Image(systemName: "wind").font(.system(size: 25)).widgetAccentable()
       }
       .accessibilityLabel("SOS").ground { Color.clear }
     case .accessoryRectangular:
       HStack(spacing: 10) {
-        Image(systemName: "light.beacon.max.fill").font(.system(size: 26)).widgetAccentable()
+        Image(systemName: "wind").font(.system(size: 26)).widgetAccentable()
         VStack(alignment: .leading) {
           Text("SOS").font(.headline).widgetAccentable()
           Text("Three minutes").font(.caption)
@@ -230,7 +230,7 @@ private struct CoastWidgetView: View {
 struct SOSControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
     StaticControlConfiguration(kind: "SOSControl") {
-      ControlWidgetButton(action: OpenSOSIntent()) { Label("SOS", systemImage: "light.beacon.max.fill") }
+      ControlWidgetButton(action: OpenSOSIntent()) { Label("SOS", systemImage: "wind") }
     }
     .displayName("SOS")
     .description("Starts the three minutes.")

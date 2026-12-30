@@ -65,6 +65,7 @@ class _JourneyPageState extends State<JourneyPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Semantics(
+                  container: true,
                   header: true,
                   child: Text(tr('Journey'), style: Type.title),
                 ),

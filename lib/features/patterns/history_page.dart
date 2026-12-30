@@ -51,6 +51,7 @@ class HistoryPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Semantics(
+                            container: true,
                             header: true,
                             child: Text(
                               tr('Everything you logged'),

@@ -91,24 +91,30 @@ class _PlanEditPageState extends State<PlanEditPage> {
         ),
         if (t != null) ...[
           const SizedBox(height: 24),
-          TextField(
-            controller: _if,
-            style: Type.strong,
-            minLines: 1,
-            maxLines: 2,
-            textCapitalization: TextCapitalization.sentences,
+          Semantics(
+            container: true,
+            child: TextField(
+              controller: _if,
+              style: Type.strong,
+              minLines: 1,
+              maxLines: 2,
+              textCapitalization: TextCapitalization.sentences,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(tr('I will'), style: Type.heading),
           ),
-          TextField(
-            controller: _then,
-            style: Type.strong,
-            minLines: 1,
-            maxLines: 3,
-            decoration: InputDecoration(
-              hintText: tr('something small, in the next ten seconds'),
+          Semantics(
+            container: true,
+            child: TextField(
+              controller: _then,
+              style: Type.strong,
+              minLines: 1,
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: tr('something small, in the next ten seconds'),
+              ),
             ),
           ),
           const SizedBox(height: 14),

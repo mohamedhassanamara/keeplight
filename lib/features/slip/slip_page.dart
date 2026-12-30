@@ -164,7 +164,11 @@ class _SlipPageState extends State<SlipPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 6,
       children: [
-        Semantics(header: true, child: Text(text, style: Type.title)),
+        Semantics(
+          container: true,
+          header: true,
+          child: Text(text, style: Type.title),
+        ),
         if (sub != null)
           Text(sub, style: Type.body.copyWith(color: context.c.muted)),
       ],
@@ -257,13 +261,16 @@ class _SlipPageState extends State<SlipPage> {
               tr('I will'),
               style: Type.body.copyWith(color: context.c.muted),
             ),
-            TextField(
-              controller: _then,
-              style: Type.strong,
-              minLines: 1,
-              maxLines: 3,
-              textCapitalization: TextCapitalization.none,
-              decoration: InputDecoration(hintText: t.thenTexts.first),
+            Semantics(
+              container: true,
+              child: TextField(
+                controller: _then,
+                style: Type.strong,
+                minLines: 1,
+                maxLines: 3,
+                textCapitalization: TextCapitalization.none,
+                decoration: InputDecoration(hintText: t.thenTexts.first),
+              ),
             ),
           ],
         ),

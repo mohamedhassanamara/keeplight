@@ -187,24 +187,30 @@ class _AddGoalState extends State<_AddGoal> {
       spacing: 14,
       children: [
         Text(tr('What would you like?'), style: Type.title),
-        TextField(
-          controller: _name,
-          autofocus: true,
-          maxLength: 40,
-          style: Type.strong,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            hintText: tr('Train to see my sister'),
-            counterText: '',
+        Semantics(
+          container: true,
+          child: TextField(
+            controller: _name,
+            autofocus: true,
+            maxLength: 40,
+            style: Type.strong,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              hintText: tr('Train to see my sister'),
+              counterText: '',
+            ),
           ),
         ),
-        TextField(
-          controller: _price,
-          style: Type.strong,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            hintText: tr('Price'),
-            suffixText: context.read<AppStore>().settings.currency,
+        Semantics(
+          container: true,
+          child: TextField(
+            controller: _price,
+            style: Type.strong,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              hintText: tr('Price'),
+              suffixText: context.read<AppStore>().settings.currency,
+            ),
           ),
         ),
         LampButton(

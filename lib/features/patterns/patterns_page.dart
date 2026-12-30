@@ -33,7 +33,11 @@ class PatternsPage extends StatelessWidget {
       ..sort((a, b) => b.rate.compareTo(a.rate));
     final f = store.forecast;
     final sections = <Widget>[
-      Semantics(header: true, child: Text(tr('Patterns'), style: Type.title)),
+      Semantics(
+        container: true,
+        header: true,
+        child: Text(tr('Patterns'), style: Type.title),
+      ),
       const SizedBox(height: 16),
       if (events.isEmpty)
         Empty(

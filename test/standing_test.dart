@@ -109,7 +109,9 @@ void main() {
   });
 
   test('smoking on four of seven days offers a new date', () {
-    final three = [for (final d in [8, 9, 10]) slip(at(d, 12))];
+    final three = [
+      for (final d in [8, 9, 10]) slip(at(d, 12)),
+    ];
     expect(stand(at(11, 9), events: three).smokingAgain, isFalse);
     expect(
       stand(at(11, 9), events: [...three, slip(at(6, 12))]).smokingAgain,
@@ -122,5 +124,14 @@ void main() {
     expect(newlyReached(earned, 9 * hourMs), isEmpty);
     expect(nextMilestone(earned, 9 * hourMs)!.milestone, Milestone.h72);
     expect(newlyReached(earned, 73 * hourMs), [Milestone.h72]);
+  });
+
+  test('a place keeps the date of the first run that reached it', () {
+    int reached(List<int> slips) =>
+        firstReached(quitAt: 1000, slips: slips, offsetMs: 100, now: 5000);
+    expect(reached([]), 1100);
+    expect(reached([1500]), 1100, reason: 'reached before the slip');
+    expect(reached([1050]), 1150, reason: 'the first run was too short');
+    expect(reached([1050, 1090]), 1190);
   });
 }

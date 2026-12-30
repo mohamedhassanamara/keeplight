@@ -45,7 +45,8 @@ void main() {
       'cigs_per_pack': 20,
       'currency': 'TND',
       'quit_at': 1000,
-      'danger_windows': '[{"id":"a","label":"Tea","hour":9,"minute":5,"enabled":true}]',
+      'danger_windows':
+          '[{"id":"a","label":"Tea","hour":9,"minute":5,"enabled":true}]',
       'voice_note_uri': 'voice/day-one.m4a',
       'onboarded': 1,
       if (version > 1) 'reminders_enabled': 1,

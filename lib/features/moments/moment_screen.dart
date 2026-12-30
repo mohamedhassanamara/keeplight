@@ -179,6 +179,7 @@ class _MomentScreenState extends State<MomentScreen>
                               _play,
                               .55,
                               Semantics(
+                                container: true,
                                 header: true,
                                 child: Text(
                                   title,

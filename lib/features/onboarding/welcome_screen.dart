@@ -205,6 +205,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Semantics(
+                                    container: true,
                                     header: true,
                                     child: Text(
                                       tr('Keep the light on'),
@@ -332,16 +333,19 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   ];
 
   List<Widget> _why() => [
-    TextField(
-      controller: _reason,
-      style: Type.strong,
-      minLines: 1,
-      maxLines: 3,
-      maxLength: 160,
-      textCapitalization: TextCapitalization.sentences,
-      decoration: InputDecoration(
-        hintText: tr('Why are you doing this?'),
-        counterText: '',
+    Semantics(
+      container: true,
+      child: TextField(
+        controller: _reason,
+        style: Type.strong,
+        minLines: 1,
+        maxLines: 3,
+        maxLength: 160,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(
+          hintText: tr('Why are you doing this?'),
+          counterText: '',
+        ),
       ),
     ),
     Heading(tr('Which moment will be the hardest?')),

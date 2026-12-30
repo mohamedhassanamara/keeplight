@@ -526,8 +526,13 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
                     // then what tends to help this person.
                     order: [
                       SosTool.breathe,
-                      ...toolOrder(store.toolUses)
-                          .where((t) => t != SosTool.breathe),
+                      ...toolOrder(store.toolUses).where(
+                        (t) =>
+                            t != SosTool.breathe &&
+                            // An empty page is no help now; choosing someone
+                            // to call still is.
+                            (t == SosTool.call || _usable(store, t)),
+                      ),
                     ],
                     selected: _tool,
                     onPick: _pick,
