@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'app.dart';
-import 'services/media.dart';
+import 'debug/demo.dart';
 import 'services/notifications.dart';
 import 'store/app_store.dart';
 import 'theme/theme.dart';
@@ -39,7 +39,7 @@ class _RootState extends State<Root> {
 
   Future<void> _boot() async {
     final store = context.read<AppStore>();
-    await Media.init();
+    await Demo.prepare();
     try {
       _pendingPayload = await Notifications.init();
     } catch (_) {
@@ -104,7 +104,8 @@ class _RootState extends State<Root> {
     }
 
     if (_router == null) {
-      _router = buildRouter(store);
+      _router = buildRouter(store, initialLocation: Demo.route ?? '/');
+      Demo.follow(_router!.go);
       final payload = _pendingPayload;
       _pendingPayload = null;
       if (payload != null) {

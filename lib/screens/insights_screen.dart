@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -19,19 +18,6 @@ class InsightsScreen extends StatefulWidget {
 class _InsightsScreenState extends State<InsightsScreen> {
   static const _ranges = [7, 30, 90];
   int _range = 30;
-  bool _generating = false;
-
-  Future<void> _addDemoData() async {
-    final store = context.read<AppStore>();
-    setState(() => _generating = true);
-    try {
-      await store.importEvents(
-        makeDemoEvents(DateTime.now().millisecondsSinceEpoch, 90),
-      );
-    } finally {
-      if (mounted) setState(() => _generating = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,21 +103,6 @@ class _InsightsScreenState extends State<InsightsScreen> {
                   ),
               ],
             ),
-            if (kDebugMode)
-              Section(
-                title: 'Developer tools',
-                description: 'Only visible in debug builds.',
-                children: [
-                  PrimaryButton(
-                    variant: ButtonVariant.secondary,
-                    title: _generating
-                        ? 'Generating…'
-                        : 'Add 90 days of demo data',
-                    disabled: _generating,
-                    onPressed: _addDemoData,
-                  ),
-                ],
-              ),
           ],
         );
       },

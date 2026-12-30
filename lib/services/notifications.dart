@@ -19,6 +19,9 @@ typedef NotificationTapHandler = void Function(String? payload);
 abstract final class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
+
+  /// Demo profiles must never touch the real reminders.
+  static bool muted = false;
   static NotificationTapHandler? onTap;
 
   static const _details = NotificationDetails(
@@ -43,7 +46,7 @@ abstract final class Notifications {
   /// Sets up time zones and tap handling. Returns the payload of the
   /// notification that launched the app, if any.
   static Future<String?> init() async {
-    if (_initialized) return null;
+    if (_initialized || muted) return null;
     tzdata.initializeTimeZones();
     try {
       final info = await FlutterTimezone.getLocalTimezone();
@@ -87,6 +90,7 @@ abstract final class Notifications {
   }
 
   static Future<void> cancelDangerWindowReminders() async {
+    if (muted) return;
     final pending = await _plugin.pendingNotificationRequests();
     for (final n in pending) {
       if (n.payload?.startsWith(_payloadPrefix) ?? false) {

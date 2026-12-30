@@ -22,8 +22,8 @@ import 'widgets/motion.dart';
 const _onboardingOnly = {'/onboarding'};
 const _alwaysAllowed = {'/about'};
 
-GoRouter buildRouter(AppStore store) => GoRouter(
-  initialLocation: '/',
+GoRouter buildRouter(AppStore store, {String initialLocation = '/'}) => GoRouter(
+  initialLocation: initialLocation,
   // Re-run `redirect` whenever the store changes: when `onboarded` flips,
   // the router moves the user with no manual navigation call.
   refreshListenable: store,

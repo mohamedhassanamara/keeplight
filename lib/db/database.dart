@@ -1,7 +1,8 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const _dbName = 'intercept.db';
+/// The real database. Demo profiles (debug only) point this at their own file.
+String dbName = 'intercept.db';
 
 /// Each entry moves the schema up by one version. Never edit a shipped entry;
 /// append a new one instead. sqflite runs one statement per call, so each
@@ -70,7 +71,7 @@ Future<Database>? _dbFuture;
 Future<Database> getDb() {
   return _dbFuture ??=
       () async {
-        final path = p.join(await getDatabasesPath(), _dbName);
+        final path = p.join(await getDatabasesPath(), dbName);
         return openDatabase(
           path,
           version: migrations.length,
