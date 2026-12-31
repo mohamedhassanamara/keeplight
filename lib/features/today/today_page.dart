@@ -19,6 +19,7 @@ import '../coast/coast.dart';
 import '../companion/gale.dart';
 import 'log_panel.dart';
 import 'next_action.dart';
+import 'share_panel.dart';
 
 /// How am I doing, and what should I do now. Everything else is one level
 /// down.
@@ -37,9 +38,19 @@ class TodayPage extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: CoastView(
-                    state: store.coast,
-                    horizon: _horizon(box.biggest),
+                  child: GestureDetector(
+                    excludeFromSemantics: true,
+                    onTap: () => unawaited(context.push('/coast')),
+                    child: LayoutBuilder(
+                      builder: (context, view) => CoastView(
+                        state: store.coast,
+                        horizon: _horizon(
+                          box.biggest,
+                          view.biggest,
+                          MediaQuery.paddingOf(context).top,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 // The panel's round shoulders.
@@ -63,6 +74,12 @@ class TodayPage extends StatelessWidget {
                   child: Row(
                     spacing: 8,
                     children: [
+                      IconTap(
+                        Ic.expand,
+                        label: tr('See the whole coast'),
+                        filled: true,
+                        onTap: () => unawaited(context.push('/coast')),
+                      ),
                       IconTap(
                         Ic.plan,
                         label: tr('My plan'),
@@ -120,8 +137,14 @@ class TodayPage extends StatelessWidget {
     );
   }
 
-  /// The lamp stands clear of the notch, the shore clear of the panel.
-  static double _horizon(Size s) => s.height > 700 ? .66 : .72;
+  /// The lamp stands clear of the notch and the buttons, the shore clear of
+  /// the panel.
+  static double _horizon(Size page, Size view, double top) {
+    final usual = page.height > 700 ? .66 : .72;
+    final lampUp = -CoastPainter.lamp.dy * view.width / 390;
+    final clear = (top + 76 + lampUp) / math.max(1, view.height);
+    return clear.clamp(usual, math.max(usual, .78));
+  }
 }
 
 class _GaleSays extends StatefulWidget {
@@ -250,14 +273,45 @@ class _Standing extends StatelessWidget {
         (s.runMs < dayMs && s.lastSlipAt == null && store.quits.length < 2)) {
       return _FirstDay(run: s);
     }
-    return _Big(
+    final share = store.share;
+    final since = Text(
+      s.lastSlipAt == null
+          ? tr('since {date}', {'date': dateText(s.quitAt)})
+          : tr('{span} since the last one', {'span': spanText(s.runMs)}),
+      style: muted,
+    );
+    final big = _Big(
       value: s.smokeFreeDays,
       unit: trn(s.smokeFreeDays, 'smoke-free day', 'smoke-free days'),
-      sub: Text(
-        s.lastSlipAt == null
-            ? tr('since {date}', {'date': dateText(s.quitAt)})
-            : tr('{span} since the last one', {'span': spanText(s.runMs)}),
-        style: muted,
+      sub: share.helps && !s.smokingAgain
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        tr('{percent} smoke-free', {
+                          'percent': percent(share.shown),
+                        }),
+                        style: Type.strong,
+                      ),
+                    ),
+                    Icon(Ic.info, size: 16, color: c.muted),
+                  ],
+                ),
+                since,
+              ],
+            )
+          : since,
+    );
+    return MergeSemantics(
+      child: Press(
+        onTap: () => unawaited(showSharePanel(context)),
+        hint: tr('Explains the percentage'),
+        child: big,
       ),
     );
   }

@@ -15,6 +15,7 @@ import '../../domain/game.dart';
 import '../../domain/insights.dart';
 import '../../store/app_store.dart';
 import '../companion/gale.dart';
+import '../today/share_panel.dart';
 import 'charts.dart';
 
 /// What the logged cravings say, in things a person can act on.
@@ -49,6 +50,10 @@ class PatternsPage extends StatelessWidget {
         )
       else ...[
         ForecastPanel(f),
+        if (store.standing.started) ...[
+          const SizedBox(height: 12),
+          const Panel(child: ShareText()),
+        ],
         const SizedBox(height: 12),
         Rows([
           NavRow(

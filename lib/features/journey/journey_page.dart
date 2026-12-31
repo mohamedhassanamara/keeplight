@@ -93,6 +93,13 @@ class _JourneyPageState extends State<JourneyPage> {
                   ),
                 const SizedBox(height: 18),
                 Rows([
+                  if (store.standing.started)
+                    NavRow(
+                      icon: Ic.play,
+                      title: tr('Your coast over time'),
+                      sub: tr('Watch it change from the first day'),
+                      onTap: () => unawaited(context.push('/coast')),
+                    ),
                   NavRow(
                     icon: Ic.goal,
                     title: goal?.title ?? tr('Save for something'),

@@ -176,6 +176,10 @@ abstract final class Demo {
       if (profile.days == 30) (9, 21, Trigger.alcohol, 'Terrace with Sami.'),
       if (profile.days == 30) (19, 13, Trigger.stress, null),
       if (profile.days >= 90) (12, 21, Trigger.alcohol, null),
+      // Two more in a short time: what a hard week looks like.
+      if (_order['hard'] == true)
+        for (final back in [3, 2, 2, 1])
+          (profile.days - back, 20, Trigger.stress, null),
     ]) {
       events.add(
         CravingEvent(
@@ -226,9 +230,11 @@ abstract final class Demo {
         await _pay(XpSource.action, l.id, t);
       }
     }
+    final checks = <int>[];
     for (var d = 0; d < profile.days; d++) {
       if (random.nextDouble() > .7) continue;
       final t = at(d, 20);
+      checks.add(t);
       await repo.insertCheckIn(
         CheckIn(
           at: t,
@@ -237,6 +243,23 @@ abstract final class Demo {
         ),
       );
       await _pay(XpSource.checkIn, 'd$d', t);
+    }
+    final have = <Returned>{};
+    for (var d = 0; d <= profile.days; d++) {
+      final t = math.min(at(d, 22), nowMs);
+      final fresh = newlyReturned(
+        have,
+        CoastCounts(
+          days: d,
+          lanterns: events.where((e) => !e.isSlip && e.at <= t).length,
+          lessons: math.min(d * 6 ~/ 7, Content.lessons.length),
+          checkIns: checks.where((c) => c <= t).length,
+        ),
+      );
+      for (final r in fresh) {
+        have.add(r);
+        await repo.insertEarned('returned', r.name, t);
+      }
     }
     final perDay = <int, int>{};
     for (final e in events) {

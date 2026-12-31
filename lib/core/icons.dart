@@ -37,6 +37,7 @@ abstract final class Ic {
   static const down = IconData(0xe136, fontFamily: _r);
   static const close = IconData(0xe4f6, fontFamily: _r);
   static const check = IconData(0xe182, fontFamily: _r);
+  static const expand = IconData(0xe0a2, fontFamily: _r);
   static const plus = IconData(0xe3d4, fontFamily: _r);
   static const minus = IconData(0xe32a, fontFamily: _r);
   static const play = IconData(0xe3d0, fontFamily: _f);

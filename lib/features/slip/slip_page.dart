@@ -10,10 +10,12 @@ import '../../core/l10n.dart';
 import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../core/ui.dart';
+import '../../domain/share.dart';
 import '../../domain/time.dart';
 import '../../domain/types.dart';
 import '../../store/app_store.dart';
 import '../companion/gale.dart';
+import '../today/share_panel.dart';
 
 /// Less than a minute: what happened, what was missing, one change to the
 /// plan. The slip is stored after the first step; the rest is optional.
@@ -308,6 +310,20 @@ class _SlipPageState extends State<SlipPage> {
               '{n} smoke-free days',
             ),
             sub: tr('Still yours. They never go down.'),
+            onTap: null,
+          ),
+        if (s.started && store.share.helps && !s.smokingAgain)
+          NavRow(
+            icon: Ic.target,
+            title: tr('Still {percent} smoke-free', {
+              'percent': percent(store.share.shown),
+            }),
+            sub: switch (store.share) {
+              Share(:final pullEnds?) => pullText(pullEnds, store.now),
+              Share(:final thisWeek) when thisWeek >= Share.freePerWeek =>
+                closeText(),
+              _ => tr('Compared with what you smoked before.'),
+            },
             onTap: null,
           ),
         NavRow(

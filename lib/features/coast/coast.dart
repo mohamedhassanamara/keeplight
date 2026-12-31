@@ -99,6 +99,7 @@ class CoastView extends StatefulWidget {
     this.zoom = 1,
     this.center = 0,
     this.animate = true,
+    this.pace,
   });
   final CoastState state;
   final double horizon;
@@ -111,6 +112,9 @@ class CoastView extends StatefulWidget {
   /// 1 brings the lamp to the middle of the view.
   final double center;
   final bool animate;
+
+  /// How long one change takes, when looking back day by day.
+  final Duration? pace;
 
   /// Where the lamp is, in a view of [size].
   static Offset lampIn(
@@ -199,7 +203,7 @@ class _CoastViewState extends State<CoastView>
     if (old.hour != widget.hour) _hour = widget.hour ?? sceneHour();
     if (old.state != widget.state) {
       _from = old.state;
-      _change.duration = Motion.fade(context, Motion.scene);
+      _change.duration = widget.pace ?? Motion.fade(context, Motion.scene);
       unawaited(_change.forward(from: 0));
     }
     _run();
@@ -671,7 +675,10 @@ class CoastPainter extends CustomPainter {
         ..moveTo(294, -34)
         ..cubicTo(306, -14, 322, 10, 306, 40)
         ..cubicTo(290, 74, 232, 112, 214, 176)
-        ..lineTo(234, 176)
+        // On past the front edge, for views that show more of the land.
+        ..cubicTo(200, 226, 184, 330, 180, 560)
+        ..lineTo(220, 560)
+        ..cubicTo(220, 330, 222, 226, 234, 176)
         ..cubicTo(252, 118, 306, 78, 318, 42)
         ..cubicTo(332, 8, 314, -16, 300, -34)
         ..close(),

@@ -14,8 +14,10 @@ import '../domain/forecast.dart';
 import '../domain/game.dart';
 import '../domain/milestones.dart';
 import '../domain/reminder_plan.dart';
+import '../domain/share.dart';
 import '../domain/standing.dart';
 import '../domain/time.dart';
+import '../domain/timeline.dart';
 import '../domain/types.dart';
 import '../features/coast/coast.dart';
 import '../services/media.dart';
@@ -172,10 +174,12 @@ class AppStore extends ChangeNotifier {
 
   Standing? _standing;
   Forecast? _forecast;
+  Share? _share;
   int _xp = 0, _coins = 0, _lanterns = 0;
 
   void _forget() {
     _standing = null;
+    _share = null;
     _forecast = null;
     _xp = ledger.fold(0, (n, e) => n + e.xp);
     _coins = ledger.fold(0, (n, e) => n + e.coins);
@@ -188,6 +192,14 @@ class AppStore extends ChangeNotifier {
     events: events,
     now: now,
     bestDays: int.tryParse(_prefs['bestDays'] ?? '') ?? 0,
+  );
+
+  /// How much of the old smoking is gone.
+  Share get share => _share ??= shareAt(
+    settings: settings,
+    spans: quits,
+    events: events,
+    now: standing.now,
   );
 
   Phase get phase => standing.phase;
@@ -244,6 +256,18 @@ class AppStore extends ChangeNotifier {
     mist: (mist * 6).ceil() / 6,
     coast: equipped(ShopSlot.coast),
     house: equipped(ShopSlot.lighthouse),
+  );
+
+  /// Every day of the coast since the first quit, for looking back.
+  List<CoastDay> coastHistory() => coastDays(
+    spans: quits,
+    events: events,
+    returnedAt: {
+      for (final e in _of('returned').entries)
+        ?Returned.values.asNameMap()[e.key]: e.value,
+    },
+    now: now,
+    daysNow: standing.smokeFreeDays,
   );
 
   Trigger? get topTrigger => hardestTrigger(events, now + 1);
@@ -753,6 +777,7 @@ class AppStore extends ChangeNotifier {
   Future<void> refresh() async {
     if (!ready) return;
     _standing = null;
+    _share = null;
     _forecast = null;
     await _settle();
   }
@@ -769,6 +794,7 @@ class AppStore extends ChangeNotifier {
     _settling = true;
     try {
       _standing = null;
+      _share = null;
       var news = false;
       void show(Moment m) {
         news = true;
