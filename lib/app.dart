@@ -11,6 +11,7 @@ import 'core/l10n.dart';
 import 'core/motion.dart';
 import 'core/theme.dart';
 import 'debug/demo.dart';
+import 'features/coast/coast_page.dart';
 import 'features/journey/journey_page.dart';
 import 'features/journey/milestone_page.dart';
 import 'features/journey/money_page.dart';
@@ -168,6 +169,7 @@ class _KeeplightAppState extends State<KeeplightApp>
       _page('/photo/:id', (s) => PhotoPage(id: s.pathParameters['id']!)),
       _page('/compare', (_) => const ComparePage()),
       _page('/history', (_) => const HistoryPage()),
+      GoRoute(path: '/coast', pageBuilder: _fade(const CoastPage())),
       _page('/week', (_) => const WeekPage()),
       _page('/collection', (_) => const CollectionPage()),
       _page('/shop', (_) => const ShopPage()),

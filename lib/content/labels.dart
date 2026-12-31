@@ -353,6 +353,11 @@ String money(double v, String currency, {bool cents = false}) =>
       decimalDigits: cents ? null : 0,
     ).format(v);
 
+/// "99.6%". The value is already rounded down, so 100 stays honest.
+String percent(double v) => (NumberFormat.percentPattern(
+  L10n.code,
+)..maximumFractionDigits = 1).format(v / 100);
+
 String number(num v) => NumberFormat.decimalPattern(L10n.code).format(v);
 
 String dateText(int ms) =>
