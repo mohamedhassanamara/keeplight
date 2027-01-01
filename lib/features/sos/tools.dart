@@ -243,7 +243,7 @@ class BreatheTool extends StatelessWidget {
           child: Text(
             holding
                 ? tr('The light holds with you.')
-                : tr('Hold it, if you like something to hold.'),
+                : tr('Hold on here, or swipe for something else.'),
             key: ValueKey(holding),
             textAlign: TextAlign.center,
             style: Type.small.copyWith(color: c.muted),
@@ -439,39 +439,6 @@ class _NoticeToolState extends State<NoticeTool> {
 
 // -------------------------------------------------------------------- focus
 
-/// Two small games that need all of the attention and none of the skill.
-class FocusTool extends StatefulWidget {
-  const FocusTool({super.key});
-  @override
-  State<FocusTool> createState() => _FocusToolState();
-}
-
-class _FocusToolState extends State<FocusTool> {
-  int _game = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    Feel.say('focus');
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    spacing: 16,
-    children: [
-      Swap(
-        child: _game == 0
-            ? const FlagGame(key: ValueKey(0))
-            : const RowGame(key: ValueKey(1)),
-      ),
-      TextAction(
-        _game == 0 ? tr('Try the lanterns') : tr('Try the flags'),
-        onTap: () => setState(() => _game = 1 - _game),
-      ),
-    ],
-  );
-}
-
 String flagName(Flag f) => switch (f) {
   Flag.sun => tr('Sun'),
   Flag.wave => tr('Wave'),
@@ -573,6 +540,12 @@ class _FlagGameState extends State<FlagGame> {
   late FlagRound _now = nextFlag(_random);
   int _read = 0;
   Flag? _missed;
+
+  @override
+  void initState() {
+    super.initState();
+    Feel.say('focus');
+  }
 
   void _tap(Flag f) {
     if (f == _now.flag) {

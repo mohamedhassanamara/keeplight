@@ -63,6 +63,7 @@ class Weather {
     this.lamp = .35,
     this.part = 0,
     this.lanternFall = 1,
+    this.turn = 0,
   });
   static const calm = Weather();
 
@@ -77,6 +78,9 @@ class Weather {
 
   /// The newest lantern on its way down to the shore.
   final double lanternFall;
+
+  /// How far the lens was turned by hand, in radians.
+  final double turn;
 }
 
 /// The hour of the day, or the one a demo asks for.
@@ -579,7 +583,7 @@ class CoastPainter extends CustomPainter {
 
   void _beam(Canvas c, SkyInk ink, Weather w, double clear, double t) {
     // The lamp turns slowly; what we see is its two beams from the side.
-    final turn = t * .42;
+    final turn = t * .42 + w.turn;
     final strength =
         (.28 + .72 * ink.night) * (.4 + .6 * w.lamp) * (1 - .35 * w.storm);
     for (final side in const [0.0, math.pi]) {

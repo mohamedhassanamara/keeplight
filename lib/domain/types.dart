@@ -161,15 +161,26 @@ enum Place {
       values.where((o) => o.name == id).firstOrNull;
 }
 
-/// The ways through a craving.
+/// The ways through a craving, in the order of the tabs: something for the
+/// hands, something for the head, and people, mixed. Saved by name.
 enum SosTool {
   breathe,
+  bubbles,
   notice,
+  sand,
+
+  /// The signal flags.
   focus,
+  call,
+  glass,
   move,
-  voice,
+  stars,
+  stones,
   reasons,
-  call;
+  turn,
+  pairs,
+  lanterns,
+  voice;
 
   static SosTool? fromId(String? id) =>
       values.where((o) => o.name == id).firstOrNull;
