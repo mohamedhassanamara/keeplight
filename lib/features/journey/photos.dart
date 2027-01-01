@@ -73,7 +73,7 @@ class _CameraState extends State<_Camera> with WidgetsBindingObserver {
   _Access _access = _Access.wait;
   CameraController? _cam;
   String? _shot;
-  bool _busy = false;
+  bool _busy = false, _starting = false;
   late bool _front = widget.face;
   bool _ghost = true;
 
@@ -119,7 +119,17 @@ class _CameraState extends State<_Camera> with WidgetsBindingObserver {
   }
 
   Future<void> _start() async {
+    // Android's permission prompt pauses the app, so the answer and the
+    // return to the app both ask for the camera.
+    if (_starting) return;
+    _starting = true;
     try {
+      // Closed first: on Android, closing one camera stops all of them.
+      final old = _cam;
+      if (old != null) {
+        setState(() => _cam = null);
+        await old.dispose();
+      }
       final all = await availableCameras();
       if (all.isEmpty) {
         if (mounted) setState(() => _access = _Access.none);
@@ -135,14 +145,14 @@ class _CameraState extends State<_Camera> with WidgetsBindingObserver {
       );
       await cam.initialize();
       if (!mounted) return await cam.dispose();
-      final old = _cam;
       setState(() {
         _cam = cam;
         _access = _Access.ok;
       });
-      await old?.dispose();
     } catch (_) {
       if (mounted) setState(() => _access = _Access.none);
+    } finally {
+      _starting = false;
     }
   }
 
