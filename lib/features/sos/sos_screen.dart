@@ -24,6 +24,7 @@ import '../../store/app_store.dart';
 import '../coast/coast.dart';
 import '../companion/gale.dart';
 import '../plan/recorder.dart' show clock;
+import 'play.dart';
 import 'tools.dart';
 
 enum _Stage { ride, ask, smoked, done }
@@ -64,6 +65,12 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
   int _phase = -1;
   String? _caption;
   bool _holding = false;
+  double _turn = 0;
+
+  /// The way the last tab came in: 1 from the end, -1 from the start.
+  int _way = 1;
+  double _dragged = 0;
+  bool _dragging = false;
   bool _busy = false;
   CravingEvent? _event;
   int _lanterns = 0;
@@ -115,7 +122,8 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
           storm: storm,
           lamp: _tool == SosTool.breathe
               ? .12 + .88 * breath.level
-              : .42 + .14 * breath.level + (_holding ? .2 : 0),
+              : .42 + .14 * breath.level,
+          turn: _turn,
         );
         _beat(ms, breath);
         if (ms >= roundMs) _ask();
@@ -174,8 +182,44 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
 
   // ----------------------------------------------------------------- moves
 
-  void _pick(SosTool t) {
+  /// Breathing works at once, so it starts and stays first; then what tends
+  /// to help this person.
+  List<SosTool> _tabs(AppStore store) => [
+    SosTool.breathe,
+    ...toolOrder(store.toolUses).where(
+      (t) =>
+          t != SosTool.breathe &&
+          // An empty page is no help now; choosing someone to call still is.
+          (t == SosTool.call || _usable(store, t)),
+    ),
+  ];
+
+  /// To the next tab or the one before; after the last comes the first.
+  void _swipe(int by) {
+    final tabs = _tabs(context.read<AppStore>());
+    final i = (tabs.indexOf(_tool) + by) % tabs.length;
+    Feel.light();
+    _pick(tabs[i], way: by);
+  }
+
+  void _dragEnd(DragEndDetails d) {
+    if (!_dragging) return;
+    final v = d.primaryVelocity ?? 0;
+    final far = _dragged.abs() > 64 || v.abs() > 420;
+    final left = (v.abs() > 420 ? v : _dragged) < 0;
+    setState(() {
+      _dragging = false;
+      _dragged = 0;
+    });
+    if (!far) return;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    _swipe(left == rtl ? -1 : 1);
+  }
+
+  void _pick(SosTool t, {int? way}) {
     if (t == _tool) return;
+    final tabs = _tabs(context.read<AppStore>());
+    _way = way ?? (tabs.indexOf(t) > tabs.indexOf(_tool) ? 1 : -1);
     _count();
     Feel.hush();
     Feel.stopTouch();
@@ -405,7 +449,7 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
         body: LayoutBuilder(
           builder: (context, box) {
             final size = box.biggest;
-            return Stack(
+            final page = Stack(
               children: [
                 Positioned.fill(
                   child: AnimatedBuilder(
@@ -430,6 +474,23 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
                   child: _panel(context, store, size),
                 ),
               ],
+            );
+            if (_stage != _Stage.ride) return page;
+            // The tabs can be swiped anywhere, except where the finger plays
+            // and while it holds on.
+            return GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              excludeFromSemantics: true,
+              onHorizontalDragStart: (_) => _dragging = !_holding,
+              onHorizontalDragUpdate: (d) {
+                if (_dragging) setState(() => _dragged += d.delta.dx);
+              },
+              onHorizontalDragEnd: _dragEnd,
+              onHorizontalDragCancel: () => setState(() {
+                _dragging = false;
+                _dragged = 0;
+              }),
+              child: page,
             );
           },
         ),
@@ -481,6 +542,9 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
       _Stage.done => _done(context, store),
     };
     final gale = store.flag('gale');
+    final caption = _stage == _Stage.ride && _caption != null
+        ? Content.line(_caption!)
+        : '';
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -509,7 +573,19 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
                     child: Swap(
                       child: KeyedSubtree(
                         key: ValueKey((_stage, _tool, _round, _settled)),
-                        child: SizedBox(width: double.infinity, child: body),
+                        child: _stage == _Stage.ride
+                            ? _ComeIn(
+                                way: _way,
+                                child: _Pulled(
+                                  by: _dragged,
+                                  held: _dragging,
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: body,
+                                  ),
+                                ),
+                              )
+                            : SizedBox(width: double.infinity, child: body),
                       ),
                     ),
                   ),
@@ -522,24 +598,23 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
                 if (_stage == _Stage.ride) ...[
                   ToolBar(
                     records: toolRecords(store.toolUses),
-                    // Breathing works at once, so it starts and stays first;
-                    // then what tends to help this person.
-                    order: [
-                      SosTool.breathe,
-                      ...toolOrder(store.toolUses).where(
-                        (t) =>
-                            t != SosTool.breathe &&
-                            // An empty page is no help now; choosing someone
-                            // to call still is.
-                            (t == SosTool.call || _usable(store, t)),
-                      ),
-                    ],
+                    order: _tabs(store),
                     selected: _tool,
                     onPick: _pick,
                   ),
                 ],
               ],
             ),
+          ),
+        ),
+        // Said above the panel: what the finger plays with must not move.
+        PositionedDirectional(
+          start: gale ? 92 : 18,
+          end: 18,
+          top: -12,
+          child: FractionalTranslation(
+            translation: const Offset(0, -1),
+            child: IgnorePointer(child: _Said(caption)),
           ),
         ),
         if (gale)
@@ -566,42 +641,27 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
     );
   }
 
-  Widget _ride(AppStore store) {
-    final caption = _caption == null ? null : Content.line(_caption!);
-    return Column(
-      children: [
-        switch (_tool) {
-          SosTool.breathe => BreatheTool(
-            breath: _breath,
-            holding: _holding,
-            onHold: (v) => setState(() => _holding = v),
-          ),
-          SosTool.notice => const NoticeTool(),
-          SosTool.focus => const FocusTool(),
-          SosTool.move => MoveTool(breath: _breath),
-          SosTool.voice => VoiceTool(path: store.settings.voiceNotePath),
-          SosTool.reasons => ReasonsTool(reasons: store.reasons),
-          SosTool.call => CallTool(contact: store.contact),
-        },
-        Swap(
-          child: caption == null || caption.isEmpty
-              ? const SizedBox(width: double.infinity)
-              : Padding(
-                  key: ValueKey(caption),
-                  padding: const EdgeInsets.only(top: 14),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      caption,
-                      textAlign: TextAlign.center,
-                      style: Type.body.copyWith(color: context.c.lightText),
-                    ),
-                  ),
-                ),
-        ),
-      ],
-    );
-  }
+  Widget _ride(AppStore store) => switch (_tool) {
+    SosTool.breathe => BreatheTool(
+      breath: _breath,
+      holding: _holding,
+      onHold: (v) => setState(() => _holding = v),
+    ),
+    SosTool.notice => const NoticeTool(),
+    SosTool.focus => const FlagGame(),
+    SosTool.lanterns => const RowGame(),
+    SosTool.bubbles => const BubbleTool(),
+    SosTool.sand => const SandTool(),
+    SosTool.glass => const GlassTool(),
+    SosTool.stars => const StarsTool(),
+    SosTool.stones => const StonesTool(),
+    SosTool.turn => TurnTool(onTurn: (a) => _turn = a),
+    SosTool.pairs => const PairsTool(),
+    SosTool.move => MoveTool(breath: _breath),
+    SosTool.voice => VoiceTool(path: store.settings.voiceNotePath),
+    SosTool.reasons => ReasonsTool(reasons: store.reasons),
+    SosTool.call => CallTool(contact: store.contact),
+  };
 
   Widget _question() => Column(
     spacing: 10,
@@ -754,6 +814,87 @@ class _SosScreenState extends State<SosScreen> with TickerProviderStateMixin {
       ],
     );
   }
+}
+
+/// A line about the storm, next to Gale.
+class _Said extends StatelessWidget {
+  const _Said(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: AlignmentDirectional.bottomStart,
+    heightFactor: 1,
+    child: Swap(
+      resize: false,
+      alignment: Alignment.bottomCenter,
+      child: text.isEmpty
+          ? const SizedBox.shrink()
+          : Container(
+              key: ValueKey(text),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: context.c.surface,
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(18),
+                  topEnd: Radius.circular(18),
+                  bottomEnd: Radius.circular(18),
+                  bottomStart: Radius.circular(4),
+                ),
+              ),
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(text, style: Type.small),
+                ),
+              ),
+            ),
+    ),
+  );
+}
+
+/// A tab slides in from the side it was called from.
+class _ComeIn extends StatelessWidget {
+  const _ComeIn({required this.way, required this.child});
+  final int way;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Glide(
+    from: 1,
+    value: 0,
+    duration: Motion.base,
+    curve: Motion.enter,
+    child: child,
+    builder: (context, v, child) => FractionalTranslation(
+      translation: Offset(
+        Directionality.of(context) == TextDirection.rtl
+            ? -way * v * .5
+            : way * v * .5,
+        0,
+      ),
+      child: child,
+    ),
+  );
+}
+
+/// Follows the finger a little, and springs back when it lets go.
+class _Pulled extends StatelessWidget {
+  const _Pulled({required this.by, required this.held, required this.child});
+  final double by;
+  final bool held;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: by * .6),
+    duration: held ? Duration.zero : Motion.of(context, Motion.base),
+    curve: Motion.settle,
+    child: child,
+    builder: (_, x, child) =>
+        Transform.translate(offset: Offset(x, 0), child: child),
+  );
 }
 
 /// One to five, as growing waves with numbers.

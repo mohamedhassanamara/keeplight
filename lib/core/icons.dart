@@ -37,6 +37,14 @@ abstract final class Ic {
   static const down = IconData(0xe136, fontFamily: _r);
   static const close = IconData(0xe4f6, fontFamily: _r);
   static const check = IconData(0xe182, fontFamily: _r);
+  static const flag = IconData(0xe244, fontFamily: _r);
+  static const bubbles = IconData(0xe192, fontFamily: _r);
+  static const sand = IconData(0xe662, fontFamily: _r);
+  static const window = IconData(0xe296, fontFamily: _r);
+  static const stars = IconData(0xe6a2, fontFamily: _r);
+  static const stones = IconData(0xe6de, fontFamily: _r);
+  static const turn = IconData(0xe036, fontFamily: _r);
+  static const pairs = IconData(0xe0f8, fontFamily: _r);
   static const expand = IconData(0xe0a2, fontFamily: _r);
   static const plus = IconData(0xe3d4, fontFamily: _r);
   static const minus = IconData(0xe32a, fontFamily: _r);

@@ -206,7 +206,15 @@ abstract final class Demo {
       for (final (i, e)
           in events.where((e) => e.source == EventSource.sos).indexed)
         ToolUse(
-          tool: SosTool.values[const [0, 2, 0, 1, 3, 0, 5][i % 7]],
+          tool: const [
+            SosTool.breathe,
+            SosTool.focus,
+            SosTool.breathe,
+            SosTool.notice,
+            SosTool.move,
+            SosTool.breathe,
+            SosTool.reasons,
+          ][i % 7],
           at: e.at,
           seconds: 90 + random.nextInt(90),
           outcome: i % 7 == 2 || i % 9 == 4 ? Outcome.strong : Outcome.passed,

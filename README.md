@@ -8,7 +8,7 @@ An offline quit-smoking app for iPhone and Android, built with Flutter. A cravin
 
 | Area | What the user sees |
 | --- | --- |
-| SOS | One tap from every screen, a widget, Siri, the Action button or the Android quick tile. Breathing starts at once; seven tools can be switched without losing the time; one honest question at the end |
+| SOS | One tap from every screen, a widget, Siri, the Action button or the Android quick tile. Breathing starts at once; fifteen activities, one swipe apart, without losing the time; one honest question at the end |
 | Today | The coast, smoke-free days, one next action, SOS |
 | Journey | Twelve places along the shore with their sources, private photos, a savings goal |
 | Patterns | When cravings come, how strong they are, what helped, a forecast that says why, a weekly story |

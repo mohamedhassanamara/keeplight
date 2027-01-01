@@ -26,7 +26,7 @@ Signature moments: [the storm breaks](recordings/sos-storm-breaks.mp4), [a place
 
 - **One world.** Everything is one coast: days thin the smog, cravings ridden out become lanterns, milestones are places on the shore.
 - **Today** showed seven facts. It now shows the days, one thing to do, and SOS.
-- **SOS** starts with breathing, not with a question, and works before setup is finished. Seven tools, switchable at any time. The end asks how it is instead of declaring success.
+- **SOS** starts with breathing, not with a question, and works before setup is finished. Fifteen things to do, each in its own tab; swipe or tap to change. The end asks how it is instead of declaring success.
 - **Slips** change the plan, and take nothing away. The total of days can no longer go down.
 - **Before the quit day** there is now something to do.
 - **Cut:** the seconds counter, the percentage ring, two of the four focus games, automatic playing of the voice note, the Save button in Settings, and the debug button that wrote fake events into the real database.
