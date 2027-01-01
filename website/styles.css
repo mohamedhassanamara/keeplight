@@ -68,7 +68,10 @@ html:not(.js) .stage { display: none; }
 .hero h1 { font-size: clamp(2.9rem, 6.4vw, 5rem); font-weight: 300; line-height: 1.02; letter-spacing: -.025em; }
 .hero-text p { margin-top: 22px; font-size: clamp(1.08rem, 1.6vw, 1.25rem); }
 .hero .btn { margin-top: 30px; }
-.hero-text .soon { font-size: .95rem; margin-top: 18px; color: var(--mist); }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.stores li { background: var(--surface); border-radius: 18px; padding: 11px 20px 12px; line-height: 1.3; }
+.stores span { display: block; font-size: .82rem; color: var(--mist); }
+.stores b { font-size: 1.1rem; }
 .panel { width: min(100%, 460px); background: var(--night); border-radius: 28px; padding: 34px; pointer-events: auto; }
 .panel h2 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-weight: 400; }
 .panel p { margin-top: 14px; color: #D5DDDC; }
@@ -108,7 +111,8 @@ html:not(.js) .stage { display: none; }
   .hero .hero-text { max-width: none; width: 100%; background: var(--night); border-radius: 28px 28px 0 0; padding: 28px 24px 26px; }
   .hero .hero-text p { margin-top: 14px; }
   .hero .btn { margin-top: 20px; }
-  .hero .soon { margin-top: 14px; }
+  .stores { margin-top: 16px; }
+  .stores li { flex: 1 1 140px; padding-inline: 16px; }
   .panel { width: 100%; padding: 26px 24px; border-radius: 26px; }
   .breath { height: 112px; margin-top: 10px; }
   .breath i { width: 104px; height: 104px; }
@@ -214,7 +218,6 @@ details[open] p { animation: open .34s ease-out; }
 .last canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .last .hero-text { position: relative; width: min(100% - 40px, 1160px); max-width: none; margin-inline: auto; }
 .last .big { max-width: 11em; }
-.last .soon { color: var(--cream); }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) { .last { align-items: flex-end; padding-bottom: 60px; } }
 
 footer { background: #071421; color: var(--mist); padding-block: 64px 40px; }

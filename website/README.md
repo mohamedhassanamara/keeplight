@@ -44,5 +44,5 @@ address into the share picture, the canonical links and the sitemap. If you use 
 
 ## When the app is live
 
-Search for `STORE LINKS` in `index.html` (two places) and replace the "Coming soon" line with links to the App Store and
+Search for `STORE LINKS` in `index.html` (two places) and turn the two "Coming soon" entries into links to the App Store and
 Google Play.
