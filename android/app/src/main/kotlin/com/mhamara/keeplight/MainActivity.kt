@@ -53,6 +53,8 @@ class MainActivity : FlutterFragmentActivity() { // fragment: needed by local_au
         else @Suppress("DEPRECATION") (getSystemService(VIBRATOR_SERVICE) as Vibrator)
 
     private fun swell(ms: Int, from: Double, to: Double): Boolean {
+        // Strength needs Android 8. Before that, false gives one soft tap instead.
+        if (Build.VERSION.SDK_INT < 26) return false
         val v = vibrator()
         if (ms <= 0 || !v.hasVibrator() || !v.hasAmplitudeControl()) return false
         val steps = 16

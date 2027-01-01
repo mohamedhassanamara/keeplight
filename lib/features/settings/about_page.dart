@@ -55,9 +55,14 @@ class AboutPage extends StatelessWidget {
           ),
         ),
         p(
-          tr(
-            'Your photos are not in the gallery, and the app never analyses them. If you back up your iPhone to iCloud or a computer, that backup includes Keeplight, like your other apps.',
-          ),
+          // The system backup is off on Android; see AndroidManifest.xml.
+          Theme.of(context).platform == TargetPlatform.android
+              ? tr(
+                  'Your photos are not in the gallery, and the app never analyses them. Your phone’s cloud backup leaves Keeplight out, so save a backup in Settings before you change phones.',
+                )
+              : tr(
+                  'Your photos are not in the gallery, and the app never analyses them. If you back up your iPhone to iCloud or a computer, that backup includes Keeplight, like your other apps.',
+                ),
         ),
         Heading(tr('Where it comes from')),
         p(
